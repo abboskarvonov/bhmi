@@ -38,7 +38,7 @@ class ArticleSubmissionController extends Controller
         ArticleSubmission::create($validated);
 
         return redirect()->route('submissions.index')
-            ->with('success', 'Maqola muvaffaqiyatli yuborildi!');
+            ->with('success', __('Maqola muvaffaqiyatli yuborildi!'));
     }
 
     /**

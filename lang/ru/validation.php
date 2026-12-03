@@ -1,0 +1,50 @@
+<?php
+
+return [
+    'accepted' => 'Необходимо принять поле :attribute.',
+    'array' => 'Поле :attribute должно быть массивом.',
+    'boolean' => 'Поле :attribute должно быть логическим.',
+    'confirmed' => 'Поле :attribute не совпадает с подтверждением.',
+    'current_password' => 'Неверный пароль.',
+    'date' => 'Поле :attribute не является датой.',
+    'email' => 'Поле :attribute должно быть действительным email.',
+    'exists' => 'Выбранное значение :attribute не найдено.',
+    'file' => 'Поле :attribute должно быть файлом.',
+    'image' => 'Поле :attribute должно быть изображением.',
+    'in' => 'Недопустимое значение поля :attribute.',
+    'integer' => 'Поле :attribute должно быть целым числом.',
+    'lowercase' => 'Поле :attribute должно быть в нижнем регистре.',
+    'max' => [
+        'array' => 'Поле :attribute не должно содержать более :max элементов.',
+        'file' => 'Размер файла :attribute не должен превышать :max КБ.',
+        'numeric' => 'Поле :attribute не должно быть больше :max.',
+        'string' => 'Поле :attribute не должно превышать :max символов.',
+    ],
+    'mimes' => 'Файл :attribute должен быть одного из типов: :values.',
+    'min' => [
+        'array' => 'Поле :attribute должно содержать не менее :min элементов.',
+        'file' => 'Размер файла :attribute должен быть не менее :min КБ.',
+        'numeric' => 'Поле :attribute должно быть не меньше :min.',
+        'string' => 'Поле :attribute должно содержать не менее :min символов.',
+    ],
+    'numeric' => 'Поле :attribute должно быть числом.',
+    'password' => [
+        'letters' => 'Поле :attribute должно содержать хотя бы одну букву.',
+        'mixed' => 'Поле :attribute должно содержать заглавные и строчные буквы.',
+        'numbers' => 'Поле :attribute должно содержать хотя бы одну цифру.',
+        'symbols' => 'Поле :attribute должно содержать хотя бы один символ.',
+        'uncompromised' => 'Этот :attribute был найден в утечках данных. Выберите другой.',
+    ],
+    'required' => 'Поле :attribute обязательно для заполнения.',
+    'string' => 'Поле :attribute должно быть строкой.',
+    'unique' => 'Такое значение поля :attribute уже существует.',
+    'uploaded' => 'Не удалось загрузить :attribute.',
+    'url' => 'Поле :attribute должно быть действительной ссылкой.',
+
+    'attributes' => [
+        'name' => 'Имя',
+        'email' => 'Email',
+        'password' => 'Пароль',
+        'current_password' => 'Текущий пароль',
+    ],
+];

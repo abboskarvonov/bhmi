@@ -2,10 +2,13 @@
 
 namespace App\Http\Requests;
 
+use App\Http\Requests\Concerns\TranslatableRules;
 use Illuminate\Foundation\Http\FormRequest;
 
 class ArticleRequest extends FormRequest
 {
+    use TranslatableRules;
+
     public function authorize(): bool
     {
         return true;
@@ -14,28 +17,25 @@ class ArticleRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'             => 'required|string|max:255',
-            'author'           => 'required|string|max:255',
+            ...$this->translatable('name', 'string|max:255'),
+            ...$this->translatable('author', 'string|max:255'),
             'pages'            => 'required|string|max:255',
             'journal_issue_id' => 'required|integer|exists:journal_issues,id',
             'date'             => 'required|date',
             'file_url'         => 'nullable|file|mimes:pdf,doc,docx|max:10240',
-            'keywords'         => 'nullable|string',
-            'annotations'      => 'nullable|string',
+            ...$this->translatable('keywords', 'string', required: false),
+            ...$this->translatable('annotations', 'string', required: false),
         ];
     }
 
     public function messages(): array
     {
         return [
-            'name.required'             => "Maqola nomi maydoni to'ldirilishi shart.",
-            'name.string'               => "Maqola nomi matn ko'rinishida bo'lishi kerak.",
-            'name.max'                  => "Maqola nomi 255 belgidan oshmasligi kerak.",
-            'author.required'           => "Muallif maydoni to'ldirilishi shart.",
-            'author.string'             => "Muallif nomi matn ko'rinishida bo'lishi kerak.",
-            'author.max'                => "Muallif nomi 255 belgidan oshmasligi kerak.",
+            'name.uz.required'          => "Maqola nomi (o'zbekcha) to'ldirilishi shart.",
+            'name.*.max'                => "Maqola nomi 255 belgidan oshmasligi kerak.",
+            'author.uz.required'        => "Muallif (o'zbekcha) maydoni to'ldirilishi shart.",
+            'author.*.max'              => "Muallif nomi 255 belgidan oshmasligi kerak.",
             'pages.required'            => "Sahifalar maydoni to'ldirilishi shart.",
-            'pages.string'              => "Sahifalar matn ko'rinishida bo'lishi kerak.",
             'pages.max'                 => "Sahifalar 255 belgidan oshmasligi kerak.",
             'journal_issue_id.required' => "Jurnal soni tanlanishi shart.",
             'journal_issue_id.integer'  => "Jurnal soni noto'g'ri formatda.",
@@ -47,5 +47,15 @@ class ArticleRequest extends FormRequest
             'file_url.max'              => "Fayl hajmi 10MB dan oshmasligi kerak.",
             'file_url.uploaded'         => "Fayl yuklanmadi. Server ruxsat etgan hajmdan (10MB) oshib ketdi yoki tarmoq uzildi.",
         ];
+    }
+
+    public function attributes(): array
+    {
+        return $this->translatableAttributes([
+            'name' => 'Maqola nomi',
+            'author' => 'Muallif',
+            'keywords' => "Kalit so'zlar",
+            'annotations' => 'Annotatsiya',
+        ]);
     }
 }

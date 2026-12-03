@@ -15,6 +15,7 @@ import {
     FiUsers,
 } from "react-icons/fi";
 
+import { useTrans } from "@/lib/i18n";
 type Status = "pending" | "accepted" | "rejected";
 
 interface Submission {
@@ -55,6 +56,7 @@ const statusConfig: Record<Status, { label: string; className: string }> = {
 };
 
 function StatusBadge({ status }: { status: Status }) {
+    const { t } = useTrans();
     const config = statusConfig[status];
     return (
         <span
@@ -63,7 +65,7 @@ function StatusBadge({ status }: { status: Status }) {
                 config.className,
             )}
         >
-            {config.label}
+            {t(config.label)}
         </span>
     );
 }
@@ -119,6 +121,7 @@ function Panel({
     href?: string;
     children: React.ReactNode;
 }) {
+    const { t } = useTrans();
     return (
         <section className="overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm">
             <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4">
@@ -128,7 +131,7 @@ function Panel({
                         href={href}
                         className="inline-flex items-center gap-1 text-sm font-medium text-emerald-700 hover:text-emerald-800"
                     >
-                        Barchasi <FiArrowRight className="h-3.5 w-3.5" />
+                        {t("Barchasi")} <FiArrowRight className="h-3.5 w-3.5" />
                     </Link>
                 )}
             </div>
@@ -152,11 +155,12 @@ export default function Dashboard({
 }: Props) {
     const { user } = usePage().props.auth;
     const isAdmin = user.isAdmin === 1;
+    const { t } = useTrans();
     const firstName = user.name.split(" ")[0];
 
     return (
-        <AuthenticatedLayout header={<h2>Dashboard</h2>}>
-            <Head title="Dashboard" />
+        <AuthenticatedLayout header={<h2>{t("Boshqaruv paneli")}</h2>}>
+            <Head title={t("Boshqaruv paneli")} />
 
             <div className="space-y-6">
                 {/* Salomlashish */}
@@ -172,12 +176,12 @@ export default function Dashboard({
                     <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                         <div>
                             <h3 className="text-xl font-bold text-white sm:text-2xl">
-                                Xush kelibsiz, {firstName}!
+                                {t("Xush kelibsiz, :name!", { name: firstName })}
                             </h3>
                             <p className="mt-1 max-w-lg text-sm text-emerald-50/80">
                                 {isAdmin
                                     ? "Jurnal sonlari, maqolalar va mualliflar arizalarini shu yerdan boshqaring."
-                                    : "Ilmiy maqolangizni tahririyatga yuboring va uning holatini kuzatib boring."}
+                                    : t("Ilmiy maqolangizni tahririyatga yuboring va uning holatini kuzatib boring.")}
                             </p>
                         </div>
                         <div className="flex shrink-0 flex-wrap gap-2">
@@ -204,7 +208,7 @@ export default function Dashboard({
                                     className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-emerald-800 shadow-sm transition hover:bg-emerald-50 active:scale-[0.98]"
                                 >
                                     <FiSend className="h-4 w-4" />
-                                    Maqola yuborish
+                                    {t("Maqola yuborish")}
                                 </Link>
                             )}
                         </div>
@@ -245,20 +249,20 @@ export default function Dashboard({
                 ) : (
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
                         <StatCard
-                            label="Yuborilgan"
+                            label={t("Yuborilgan")}
                             value={stats.total}
                             icon={FiSend}
                             tone="emerald"
                             href={route("submissions.index")}
                         />
                         <StatCard
-                            label="Ko'rib chiqilmoqda"
+                            label={t("Ko'rib chiqilmoqda")}
                             value={stats.pending}
                             icon={FiClock}
                             tone="amber"
                         />
                         <StatCard
-                            label="Qabul qilingan"
+                            label={t("Qabul qilingan")}
                             value={stats.accepted}
                             icon={FiCheckCircle}
                             tone="teal"
@@ -274,7 +278,7 @@ export default function Dashboard({
                 >
                     <Panel
                         title={
-                            isAdmin ? "So'nggi arizalar" : "Mening arizalarim"
+                            isAdmin ? "So'nggi arizalar" : t("Mening arizalarim")
                         }
                         href={route(
                             isAdmin
@@ -283,7 +287,7 @@ export default function Dashboard({
                         )}
                     >
                         {recentSubmissions.length === 0 ? (
-                            <EmptyRow text="Hozircha arizalar yo'q" />
+                            <EmptyRow text={t("Hozircha arizalar yo'q")} />
                         ) : (
                             <ul className="divide-y divide-gray-100">
                                 {recentSubmissions.map((item) => {

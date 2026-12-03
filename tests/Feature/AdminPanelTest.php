@@ -70,18 +70,18 @@ class AdminPanelTest extends TestCase
     public function test_about_type_stores_text_and_article_optional_fields_can_be_empty(): void
     {
         $this->actingAs($this->admin())
-            ->post('/dashboard/abouts', ['name' => 'Haqida', 'type' => 'Jurnal haqida', 'content' => '<p>x</p>'])
+            ->post('/dashboard/abouts', ['name' => ['uz' => 'Haqida'], 'type' => 'Jurnal haqida', 'content' => ['uz' => '<p>x</p>']])
             ->assertRedirect('/dashboard/abouts');
 
         $this->assertSame('Jurnal haqida', About::first()->type);
 
         $this->actingAs($this->admin())
-            ->post('/dashboard/journal-issues', ['name' => 'Sanasiz jurnal'])
+            ->post('/dashboard/journal-issues', ['name' => ['uz' => 'Sanasiz jurnal']])
             ->assertRedirect('/dashboard/journal-issues');
 
         $this->actingAs($this->admin())
             ->post('/dashboard/articles', [
-                'name' => 'Kalitsiz', 'author' => 'A', 'pages' => '1',
+                'name' => ['uz' => 'Kalitsiz'], 'author' => ['uz' => 'A'], 'pages' => '1',
                 'date' => '2026-01-01', 'journal_issue_id' => JournalIssue::first()->id,
             ])
             ->assertRedirect('/dashboard/articles');

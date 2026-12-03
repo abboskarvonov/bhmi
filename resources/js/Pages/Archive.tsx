@@ -5,11 +5,9 @@ import MainLayout from "@/Layouts/MainLayout";
 import { Article } from "@/types/article";
 import { Journal } from "@/types/journal";
 import { Paginated } from "@/types/pagination";
-import { Link } from "@inertiajs/react";
-import { format } from "date-fns";
-import { FaArrowRight, FaCalendarDays } from "react-icons/fa6";
-import { FiBookOpen } from "react-icons/fi";
+import { useTrans } from "@/lib/i18n";
 
+import { JournalCard } from "@/Components/Cards/JournalCard";
 export interface ArchiveProps {
     archives: Paginated<Journal>;
     articles: Article[];
@@ -17,75 +15,34 @@ export interface ArchiveProps {
 
 function Archive({ archives, articles }: ArchiveProps) {
     const { data } = archives;
+    const { t } = useTrans();
 
     return (
         <MainLayout
-            title="Jurnal sonlari"
-            description="BHMI — Buxgalteriya hisobi va moliyaviy iqtisod jurnalining barcha sonlari arxivi."
+            title={t("Jurnal sonlari")}
+            description={t(
+                "BHMI — Buxgalteriya hisobi va moliyaviy iqtisod jurnalining barcha sonlari arxivi.",
+            )}
         >
-            <Breadcrumb title="Jurnal sonlari" />
+            <Breadcrumb title={t("Jurnal sonlari")} />
 
             <div className="container mx-auto grid min-h-[550px] max-w-7xl grid-cols-1 gap-10 px-6 py-16 md:grid-cols-3 lg:gap-16 lg:px-4">
                 <div className="col-span-1 md:col-span-2">
                     <div className="mb-8 flex items-center gap-3">
                         <div className="h-8 w-1 rounded-full bg-gradient-to-b from-emerald-700 to-teal-600" />
                         <h2 className="text-2xl font-bold text-gray-900">
-                            Barcha jurnal sonlari
+                            {t("Barcha jurnal sonlari")}
                         </h2>
                     </div>
 
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                         {data.map((archive) => (
-                            <Link
-                                key={archive.id}
-                                href={`/archive/${archive.slug}`}
-                                className="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-emerald-200 hover:shadow-xl"
-                            >
-                                {/* Editorial cover header */}
-                                <div className="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-800 px-5 py-6">
-                                    {/* Diagonal stripe pattern */}
-                                    <div
-                                        className="pointer-events-none absolute inset-0 opacity-[0.08]"
-                                        style={{
-                                            backgroundImage:
-                                                "repeating-linear-gradient(-55deg, transparent, transparent 8px, rgba(255,255,255,0.6) 8px, rgba(255,255,255,0.6) 9px)",
-                                        }}
-                                    />
-                                    {/* Glow blob */}
-                                    <div className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-teal-400/10 blur-2xl" />
-
-                                    <div className="relative flex items-start justify-between gap-3">
-                                        <h3 className="line-clamp-3 flex-1 text-sm font-semibold leading-snug text-white/90">
-                                            {archive.name}
-                                        </h3>
-
-                                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/10 backdrop-blur-sm transition-all duration-300 group-hover:border-white/25 group-hover:bg-white/20">
-                                            <FiBookOpen className="h-5 w-5 text-white" />
-                                        </div>
-                                    </div>
-
-                                    <p className="relative mt-4 text-right text-xs font-bold tracking-widest text-white/20">
-                                        {format(archive.date, "yyyy")}
-                                    </p>
-                                </div>
-
-                                {/* Card footer */}
-                                <div className="flex items-center justify-between px-5 py-3">
-                                    <span className="flex items-center gap-1.5 text-xs text-gray-400">
-                                        <FaCalendarDays className="h-3 w-3" />
-                                        {format(archive.date, "dd.MM.yyyy")}
-                                    </span>
-                                    <span className="flex items-center gap-1 text-xs font-semibold text-emerald-700 transition-all group-hover:gap-2">
-                                        Ko'rish
-                                        <FaArrowRight className="h-2.5 w-2.5 transition-transform group-hover:translate-x-0.5" />
-                                    </span>
-                                </div>
-                            </Link>
+                            <JournalCard key={archive.id} journal={archive} />
                         ))}
                     </div>
 
                     {/* Pagination */}
-                    <Pagination meta={archives} label="son" variant="public" />
+                    <Pagination meta={archives} label={t("son")} variant="public" />
                 </div>
 
                 <Right articles={articles} />

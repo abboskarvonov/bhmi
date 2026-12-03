@@ -20,13 +20,13 @@ class ArticleSubmissionRequest extends FormRequest
         ];
     }
 
-    public function messages(): array
+    // Xabarlar lang/{locale}/validation.php dan, maydon nomlari joriy tilda
+    public function attributes(): array
     {
         return [
-            'name.required'     => 'Maqola nomi majburiy.',
-            'file_url.required' => 'Maqola fayli majburiy.',
-            'file_url.mimes'    => 'Fayl faqat PDF, DOC yoki DOCX formatida bo\'lishi kerak.',
-            'file_url.max'      => 'Fayl hajmi 10 MB dan oshmasligi kerak.',
+            'name'     => __('Maqola nomi'),
+            'file_url' => __('Maqola fayli'),
+            'comment'  => __('Izoh'),
         ];
     }
 }

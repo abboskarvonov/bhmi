@@ -1,4 +1,6 @@
+import { LanguageSwitcher } from "@/Components/Custom/LanguageSwitcher";
 import Dropdown from "@/Components/Dropdown";
+import { useTrans } from "@/lib/i18n";
 import {
     Sheet,
     SheetContent,
@@ -10,10 +12,12 @@ import clsx from "clsx";
 import { PropsWithChildren, ReactNode, useEffect, useState } from "react";
 import { IconType } from "react-icons";
 import {
+    FiAward,
     FiBookOpen,
     FiChevronDown,
     FiExternalLink,
     FiFileText,
+    FiGlobe,
     FiGrid,
     FiInbox,
     FiInfo,
@@ -40,12 +44,13 @@ interface NavSection {
 
 function useNavigation(): NavSection[] {
     const { auth, pendingSubmissions } = usePage().props;
+    const { t } = useTrans();
     const current = (pattern: string) => route().current(pattern);
 
     const main: NavSection = {
         items: [
             {
-                label: "Dashboard",
+                label: t("Boshqaruv paneli"),
                 href: route("dashboard"),
                 icon: FiGrid,
                 active: current("dashboard"),
@@ -57,16 +62,16 @@ function useNavigation(): NavSection[] {
         return [
             main,
             {
-                title: "Maqolalarim",
+                title: t("Maqolalarim"),
                 items: [
                     {
-                        label: "Maqola yuborish",
+                        label: t("Maqola yuborish"),
                         href: route("submissions.create"),
                         icon: FiSend,
                         active: current("submissions.create"),
                     },
                     {
-                        label: "Yuborilganlar",
+                        label: t("Yuborilganlar"),
                         href: route("submissions.index"),
                         icon: FiList,
                         active: current("submissions.index"),
@@ -100,10 +105,22 @@ function useNavigation(): NavSection[] {
                     active: current("abouts.*"),
                 },
                 {
+                    label: "Tahririyat aʼzolari",
+                    href: route("board-members.index"),
+                    icon: FiAward,
+                    active: current("board-members.*"),
+                },
+                {
                     label: "Menyular",
                     href: route("menus.index"),
                     icon: FiList,
                     active: current("menus.*"),
+                },
+                {
+                    label: "Tarjimalar",
+                    href: route("translations.index"),
+                    icon: FiGlobe,
+                    active: current("translations.*"),
                 },
             ],
         },
@@ -149,6 +166,7 @@ const initials = (name: string) =>
 function SidebarContent() {
     const { user } = usePage().props.auth;
     const sections = useNavigation();
+    const { t } = useTrans();
 
     return (
         <div className="flex h-full flex-col bg-gradient-to-b from-emerald-950 via-emerald-950 to-emerald-900 text-emerald-50">
@@ -169,7 +187,7 @@ function SidebarContent() {
                         BHMI
                     </span>
                     <span className="block text-[11px] text-emerald-200/60">
-                        Boshqaruv paneli
+                        {t("Boshqaruv paneli")}
                     </span>
                 </span>
             </Link>
@@ -243,8 +261,8 @@ function SidebarContent() {
                         href={route("logout")}
                         method="post"
                         as="button"
-                        title="Chiqish"
-                        aria-label="Chiqish"
+                        title={t("Chiqish")}
+                        aria-label={t("Chiqish")}
                         className="rounded-lg p-2 text-emerald-200/60 transition-colors hover:bg-white/10 hover:text-white"
                     >
                         <FiLogOut className="h-4 w-4" />
@@ -260,6 +278,7 @@ export default function Authenticated({
     children,
 }: PropsWithChildren<{ header?: ReactNode }>) {
     const { user } = usePage().props.auth;
+    const { t } = useTrans();
     const [mobileOpen, setMobileOpen] = useState(false);
 
     // Sahifa almashganda mobil menyuni yopish
@@ -278,9 +297,9 @@ export default function Authenticated({
                     side="left"
                     className="w-72 max-w-[85vw] border-0 p-0 sm:max-w-72 [&>button]:text-white"
                 >
-                    <SheetTitle className="sr-only">Menyu</SheetTitle>
+                    <SheetTitle className="sr-only">{t("Menyu")}</SheetTitle>
                     <SheetDescription className="sr-only">
-                        Boshqaruv paneli bo'limlari
+                        {t("Boshqaruv paneli")}
                     </SheetDescription>
                     <SidebarContent />
                 </SheetContent>
@@ -293,7 +312,7 @@ export default function Authenticated({
                         type="button"
                         onClick={() => setMobileOpen(true)}
                         className="-ml-1 rounded-lg p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700 lg:hidden"
-                        aria-label="Menyuni ochish"
+                        aria-label={t("Menyuni ochish")}
                     >
                         <FiMenu className="h-5 w-5" />
                     </button>
@@ -302,6 +321,8 @@ export default function Authenticated({
                         {header}
                     </div>
 
+                    <LanguageSwitcher tone="light" />
+
                     <a
                         href="/"
                         target="_blank"
@@ -309,7 +330,7 @@ export default function Authenticated({
                         className="hidden items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 sm:inline-flex"
                     >
                         <FiExternalLink className="h-4 w-4" />
-                        Saytni ko'rish
+                        {t("Saytni ko'rish")}
                     </a>
 
                     <Dropdown>
@@ -339,7 +360,7 @@ export default function Authenticated({
                             </div>
                             <Dropdown.Link href={route("profile.edit")}>
                                 <span className="flex items-center gap-2">
-                                    <FiUser className="h-4 w-4" /> Profil
+                                    <FiUser className="h-4 w-4" /> {t("Profil")}
                                 </span>
                             </Dropdown.Link>
                             <Dropdown.Link
@@ -348,7 +369,7 @@ export default function Authenticated({
                                 as="button"
                             >
                                 <span className="flex items-center gap-2 text-red-600">
-                                    <FiLogOut className="h-4 w-4" /> Chiqish
+                                    <FiLogOut className="h-4 w-4" /> {t("Chiqish")}
                                 </span>
                             </Dropdown.Link>
                         </Dropdown.Content>

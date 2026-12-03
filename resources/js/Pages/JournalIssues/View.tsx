@@ -8,13 +8,20 @@ import {
 import { FormHeader, FormSection } from "@/Components/Custom/Form";
 import TimeAgo from "@/Components/Custom/TimeAgo";
 import { Button } from "@/Components/ui/button";
+import { useViewLocale } from "@/Components/Custom/LocaleTabs";
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
+import { Translations } from "@/lib/i18n";
 import { Journal } from "@/types/journal";
 import { Head, Link } from "@inertiajs/react";
 import { format } from "date-fns";
 import { FiChevronRight, FiFileText, FiPlus } from "react-icons/fi";
 
-function View({ journal_issue }: { journal_issue: Journal }) {
+function View({
+    journal_issue,
+}: {
+    journal_issue: Omit<Journal, "name"> & { name: Translations };
+}) {
+    const { pick, tabs } = useViewLocale([journal_issue.name]);
     const articles = journal_issue.articles ?? [];
     const filePath =
         typeof journal_issue.file_url === "string"
@@ -23,15 +30,16 @@ function View({ journal_issue }: { journal_issue: Journal }) {
 
     return (
         <AuthenticatedLayout header={<h2>Jurnallar</h2>}>
-            <Head title={`Jurnal - ${journal_issue.name}`} />
+            <Head title={`Jurnal - ${journal_issue.name.uz}`} />
 
             <div className="space-y-6">
                 <FormHeader
-                    title={journal_issue.name}
+                    title={pick(journal_issue.name)}
                     description={`${articles.length} ta maqola`}
                     backHref={route("journal-issues.index")}
                     actions={
                         <>
+                            {tabs}
                             {journal_issue.slug && (
                                 <SiteLinkButton
                                     href={`/archive/${journal_issue.slug}`}

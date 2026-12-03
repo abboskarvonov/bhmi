@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\About;
 use App\Models\Article;
+use App\Models\BoardMember;
 use App\Models\JournalIssue;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -14,8 +15,8 @@ class PageController extends Controller
     public function index()
     {
         $about = About::where('type', 'Jurnal haqida')->first();
-        $journals = JournalIssue::latest()->take(4)->get();
-        $articles = Article::latest()->take(10)->get();
+        $journals = JournalIssue::withCount('articles')->latest()->take(4)->get();
+        $articles = Article::with('journal:id,name,slug')->latest()->take(10)->get();
         return Inertia::render('Welcome', [
             'canLogin' => Route::has('login'),
             'canRegister' => Route::has('register'),
@@ -26,13 +27,30 @@ class PageController extends Controller
         ]);
     }
 
+    public function about()
+    {
+        return Inertia::render('AboutUs', [
+            'about' => About::where('type', 'Jurnal haqida')->first(),
+            'stats' => [
+                'journals' => JournalIssue::count(),
+                'articles' => Article::count(),
+                'members'  => BoardMember::count(),
+            ],
+            'leaders' => BoardMember::ordered()
+                ->where(fn ($q) => $q->where('is_featured', true)->orWhere('group', 'leadership'))
+                ->get(),
+            'latest_journal' => JournalIssue::withCount('articles')->latest()->first(),
+        ]);
+    }
+
     public function members()
     {
         $member = About::where('type', "Tahririyat a'zolari")->first();
         $articles = Article::latest()->take(5)->get();
         return Inertia::render('Members', [
             'member' => $member,
-            'articles' => $articles
+            'articles' => $articles,
+            'board' => BoardMember::ordered()->get()->groupBy('group'),
         ]);
     }
 
@@ -58,7 +76,7 @@ class PageController extends Controller
 
     public function article()
     {
-        $articles = Article::latest()->paginate(10);
+        $articles = Article::with('journal:id,name,slug')->latest()->paginate(10);
         $articles_latest = Article::latest()->take(5)->get();
         return Inertia::render('Article', [
             'articles' => $articles,
@@ -75,7 +93,7 @@ class PageController extends Controller
             ->where('id', '!=', $article->id)
             ->where(function ($q) use ($article) {
                 $q->where('journal_issue_id', $article->journal_issue_id)
-                  ->orWhere('author', $article->author);
+                  ->orWhere('author->uz', $article->getTranslation('author', 'uz'));
             })
             ->inRandomOrder()
             ->take(4)
@@ -102,7 +120,7 @@ class PageController extends Controller
 
     public function archive()
     {
-        $archives = JournalIssue::latest()->paginate(10);
+        $archives = JournalIssue::withCount('articles')->latest()->paginate(10);
         $articles = Article::latest()->take(5)->get();
         return Inertia::render('Archive', [
             'archives' => $archives,
@@ -128,15 +146,14 @@ class PageController extends Controller
         $journals  = collect();
 
         if ($q !== '') {
-            $like = '%' . addcslashes($q, '%_\\') . '%';
-
-            $articles = Article::where('name', 'like', $like)
-                ->orWhere('author',      'like', $like)
-                ->orWhere('keywords',    'like', $like)
-                ->orWhere('annotations', 'like', $like)
+            $articles = Article::with('journal:id,name,slug')
+                ->where(fn ($query) => $query->whereTranslationLike('name', $q)
+                ->orWhereTranslationLike('author', $q)
+                ->orWhereTranslationLike('keywords', $q)
+                ->orWhereTranslationLike('annotations', $q))
                 ->latest()->take(50)->get();
 
-            $journals = JournalIssue::where('name', 'like', $like)
+            $journals = JournalIssue::withCount('articles')->whereTranslationLike('name', $q)
                 ->latest()->take(20)->get();
         }
 

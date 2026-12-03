@@ -8,23 +8,40 @@ import {
 import { FormHeader, FormSection } from "@/Components/Custom/Form";
 import SafeHtml from "@/Components/Custom/SafeHtml";
 import TimeAgo from "@/Components/Custom/TimeAgo";
+import { useViewLocale } from "@/Components/Custom/LocaleTabs";
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
+import { Translations } from "@/lib/i18n";
 import { Article } from "@/types/article";
 import { Head, Link } from "@inertiajs/react";
 import { format } from "date-fns";
 
-function View({ article }: { article: Article }) {
+type ArticleTranslated = Omit<Article, "name" | "author" | "keywords" | "annotations"> & {
+    name: Translations;
+    author: Translations;
+    keywords: Translations;
+    annotations: Translations;
+};
+
+function View({ article }: { article: ArticleTranslated }) {
+    const { pick, tabs } = useViewLocale([
+        article.name,
+        article.author,
+        article.keywords,
+        article.annotations,
+    ]);
+
     return (
         <AuthenticatedLayout header={<h2>Maqolalar</h2>}>
-            <Head title={`Maqola - ${article.name}`} />
+            <Head title={`Maqola - ${article.name.uz}`} />
 
             <div className="space-y-6">
                 <FormHeader
-                    title={article.name}
-                    description={article.author}
+                    title={pick(article.name)}
+                    description={pick(article.author)}
                     backHref={route("articles.index")}
                     actions={
                         <>
+                            {tabs}
                             {article.slug && (
                                 <SiteLinkButton
                                     href={`/article/${article.slug}`}
@@ -41,14 +58,14 @@ function View({ article }: { article: Article }) {
                     <div className="space-y-6 xl:col-span-2">
                         <FormSection title="Kalit so'zlar">
                             <SafeHtml
-                                html={article.keywords}
+                                html={pick(article.keywords)}
                                 className="rich-content text-sm text-gray-700"
                                 fallback="Kalit so'zlar kiritilmagan."
                             />
                         </FormSection>
                         <FormSection title="Annotatsiya">
                             <SafeHtml
-                                html={article.annotations}
+                                html={pick(article.annotations)}
                                 className="rich-content text-sm text-gray-700"
                                 fallback="Annotatsiya kiritilmagan."
                             />

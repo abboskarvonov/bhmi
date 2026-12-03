@@ -2,48 +2,44 @@ import { Link } from "@inertiajs/react";
 import { FaTelegramPlane } from "react-icons/fa";
 import { FaEnvelope, FaLocationDot, FaPhone } from "react-icons/fa6";
 import { TbWorldWww } from "react-icons/tb";
+import { NAV_LINKS } from "@/lib/navLinks";
+import { CONTACTS } from "@/lib/contacts";
+import { useTrans } from "@/lib/i18n";
 
-const navLinks = [
-    { label: "Jurnal haqida", route: "home" },
-    { label: "Tahririyat a'zolari", route: "members" },
-    { label: "Maqola talablari", route: "requirements" },
-    { label: "Tahririyat nizomi", route: "statue" },
-    { label: "Maqolalar", route: "article" },
-    { label: "Arxiv", route: "archive" },
-];
 
 const contacts = [
     {
         icon: (
             <FaLocationDot className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
         ),
-        content:
-            "Samarqand viloyati, Samarqand shahri, Obod maskan mfy, Qorasuv mavzesi, 140-Uy, 53-xonadon.",
+        content: CONTACTS.address,
+        translate: true,
         href: null,
     },
     {
         icon: <FaPhone className="h-4 w-4 shrink-0 text-emerald-400" />,
-        content: "+998 93 727 95 55",
-        href: "tel:+998937279555",
+        content: CONTACTS.phone.label,
+        href: CONTACTS.phone.href,
     },
     {
         icon: <FaTelegramPlane className="h-4 w-4 shrink-0 text-emerald-400" />,
-        content: "t.me/BHMIJ_UZ",
-        href: "https://t.me/BHMIJ_UZ",
+        content: CONTACTS.telegram.label,
+        href: CONTACTS.telegram.href,
     },
     {
         icon: <FaEnvelope className="h-4 w-4 shrink-0 text-emerald-400" />,
-        content: "buxglateriyahisobi@gmail.com",
-        href: "mailto:buxglateriyahisobi@gmail.com",
+        content: CONTACTS.email.label,
+        href: CONTACTS.email.href,
     },
     {
         icon: <TbWorldWww className="h-4 w-4 shrink-0 text-emerald-400" />,
-        content: "www.bhmi.uz",
+        content: CONTACTS.website,
         href: null,
     },
 ];
 
 function Footer() {
+    const { t } = useTrans();
     const currentYear = new Date().getFullYear();
 
     return (
@@ -65,31 +61,31 @@ function Footer() {
                                 <img
                                     src="/img/logo_min.webp"
                                     className="w-12"
-                                    alt="BHMI logotipi"
+                                    alt={t("BHMI logotipi")}
                                     width={48}
                                     height={48}
                                 />
                             </div>
                             <div>
                                 <p className="font-bold leading-tight text-white">
-                                    Journal of Accounting
+                                    {t("Buxgalteriya hisobi")}
                                 </p>
                                 <p className="text-sm font-medium text-emerald-200">
-                                    and Financial Economics
+                                    {t("va moliyaviy iqtisod jurnali")}
                                 </p>
                             </div>
                         </div>
                         <p className="text-sm leading-relaxed text-emerald-200/80">
-                            Buxgalteriya hisobi va moliyaviy iqtisod sohasidagi
-                            ilmiy tadqiqotlarni chop etuvchi peer-reviewed
-                            jurnal.
+                            {t(
+                                "Buxgalteriya hisobi va moliyaviy iqtisod sohasidagi ilmiy tadqiqotlarni chop etuvchi peer-reviewed jurnal.",
+                            )}
                         </p>
                         {/* Telegram badge */}
                         <a
                             href="https://t.me/BHMIJ_UZ"
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label="Telegram kanalimiz"
+                            aria-label={t("Telegram kanalimiz")}
                             className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-500/40 bg-white/10 px-4 py-2 text-sm text-emerald-100 backdrop-blur-sm transition-all hover:bg-white/20 hover:text-white"
                         >
                             <FaTelegramPlane className="h-4 w-4" />
@@ -100,17 +96,17 @@ function Footer() {
                     {/* Col 2 — Navigatsiya */}
                     <div>
                         <h3 className="mb-5 text-sm font-semibold uppercase tracking-widest text-emerald-300">
-                            Sahifalar
+                            {t("Sahifalar")}
                         </h3>
                         <ul className="flex flex-col gap-2">
-                            {navLinks.map((link) => (
+                            {NAV_LINKS.map((link) => (
                                 <li key={link.route}>
                                     <Link
                                         href={route(link.route)}
                                         className="group flex items-center gap-2 text-sm text-emerald-100 transition-all hover:text-white"
                                     >
                                         <span className="h-px w-4 bg-emerald-500 transition-all group-hover:w-6 group-hover:bg-teal-300" />
-                                        {link.label}
+                                        {t(link.label)}
                                     </Link>
                                 </li>
                             ))}
@@ -120,7 +116,7 @@ function Footer() {
                     {/* Col 3 — Bog'lanish */}
                     <div>
                         <h3 className="mb-5 text-sm font-semibold uppercase tracking-widest text-emerald-300">
-                            Bog'lanish
+                            {t("Bog'lanish")}
                         </h3>
                         <ul className="flex flex-col gap-4">
                             {contacts.map((item, i) => (
@@ -143,7 +139,11 @@ function Footer() {
                                             {item.content}
                                         </a>
                                     ) : (
-                                        <span>{item.content}</span>
+                                        <span>
+                                            {item.translate
+                                                ? t(item.content)
+                                                : item.content}
+                                        </span>
                                     )}
                                 </li>
                             ))}
@@ -155,8 +155,10 @@ function Footer() {
                 <div className="mt-12 flex flex-col items-center gap-3 border-t border-emerald-700/50 pt-8">
                     <div className="h-px w-16 bg-gradient-to-r from-emerald-400 to-teal-300" />
                     <p className="text-center text-sm text-emerald-300/70">
-                        &copy; 2025 – {currentYear} Buxgalteriya hisobi va
-                        moliyaviy iqtisod jurnali. Barcha huquqlar himoyalangan.
+                        &copy; 2025 – {currentYear}{" "}
+                        {t(
+                            "Buxgalteriya hisobi va moliyaviy iqtisod jurnali. Barcha huquqlar himoyalangan.",
+                        )}
                     </p>
                 </div>
             </div>
