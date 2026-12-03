@@ -3,6 +3,7 @@ import { FormEventHandler } from 'react';
 import { FiEye, FiEyeOff, FiLock, FiMail } from 'react-icons/fi';
 import { useState } from 'react';
 
+import { useTrans } from "@/lib/i18n";
 export default function Login({
     status,
     canResetPassword,
@@ -17,6 +18,7 @@ export default function Login({
     });
 
     const [showPassword, setShowPassword] = useState(false);
+    const { t } = useTrans();
 
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
@@ -27,7 +29,7 @@ export default function Login({
 
     return (
         <div className="flex min-h-screen">
-            <Head title="Kirish" />
+            <Head title={t("Kirish")} />
 
             {/* Left — branding */}
             <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-800 p-12 lg:flex lg:w-1/2">
@@ -49,8 +51,8 @@ export default function Login({
                         <img src="/img/logo_min.webp" className="w-10" alt="BHMI" width={40} height={40} />
                     </div>
                     <div>
-                        <p className="font-bold text-white">Journal of Accounting</p>
-                        <p className="text-sm text-emerald-200">and Financial Economics</p>
+                        <p className="font-bold text-white">{t("Buxgalteriya hisobi")}</p>
+                        <p className="text-sm text-emerald-200">{t("va moliyaviy iqtisod jurnali")}</p>
                     </div>
                 </Link>
 
@@ -58,16 +60,16 @@ export default function Login({
                 <div className="relative space-y-4">
                     <div className="h-1 w-16 rounded-full bg-gradient-to-r from-emerald-300 to-teal-200" />
                     <h2 className="text-3xl font-extrabold text-white">
-                        Xush kelibsiz!
+                        {t("Xush kelibsiz!")}
                     </h2>
                     <p className="max-w-xs text-emerald-200/80">
-                        Tizimga kirib maqolalaringizni yuboring va ularning holatini kuzating.
+                        {t("Tizimga kirib maqolalaringizni yuboring va ularning holatini kuzating.")}
                     </p>
                 </div>
 
                 {/* Bottom quote */}
                 <p className="relative text-xs text-emerald-300/60">
-                    © {new Date().getFullYear()} BHMI — Buxgalteriya hisobi va moliyaviy iqtisod jurnali
+                    © {new Date().getFullYear()} BHMI — {t("Buxgalteriya hisobi va moliyaviy iqtisod jurnali")}
                 </p>
             </div>
 
@@ -83,11 +85,11 @@ export default function Login({
 
                 <div className="w-full max-w-md">
                     <div className="mb-8">
-                        <h1 className="text-2xl font-extrabold text-gray-900">Tizimga kirish</h1>
+                        <h1 className="text-2xl font-extrabold text-gray-900">{t("Tizimga kirish")}</h1>
                         <p className="mt-1 text-sm text-gray-500">
-                            Hisobingiz yo'qmi?{' '}
+                            {t("Hisobingiz yo'qmi?")}{' '}
                             <Link href={route('register')} className="font-semibold text-emerald-700 hover:text-emerald-900">
-                                Ro'yxatdan o'ting
+                                {t("Ro'yxatdan o'ting")}
                             </Link>
                         </p>
                     </div>
@@ -102,7 +104,7 @@ export default function Login({
                         {/* Email */}
                         <div>
                             <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-gray-700">
-                                Email manzil
+                                {t("Email manzil")}
                             </label>
                             <div className="relative">
                                 <FiMail className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
@@ -124,11 +126,11 @@ export default function Login({
                         <div>
                             <div className="mb-1.5 flex items-center justify-between">
                                 <label htmlFor="password" className="text-sm font-semibold text-gray-700">
-                                    Parol
+                                    {t("Parol")}
                                 </label>
                                 {canResetPassword && (
                                     <Link href={route('password.request')} className="text-xs text-emerald-700 hover:text-emerald-900">
-                                        Parolni unutdingizmi?
+                                        {t("Parolni unutdingizmi?")}
                                     </Link>
                                 )}
                             </div>
@@ -162,7 +164,7 @@ export default function Login({
                                 onChange={(e) => setData('remember', e.target.checked)}
                                 className="h-4 w-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500"
                             />
-                            <span className="text-sm text-gray-600">Meni eslab qol</span>
+                            <span className="text-sm text-gray-600">{t("Meni eslab qol")}</span>
                         </label>
 
                         {/* Submit */}
@@ -171,14 +173,14 @@ export default function Login({
                             disabled={processing}
                             className="w-full rounded-xl bg-emerald-700 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
                         >
-                            {processing ? 'Kirilmoqda...' : 'Kirish'}
+                            {processing ? t("Kirilmoqda...") : t("Kirish")}
                         </button>
                     </form>
 
                     <p className="mt-6 text-center text-sm text-gray-500">
-                        Hali hisobingiz yo'qmi?{' '}
+                        {t("Hali hisobingiz yo'qmi?")}{' '}
                         <Link href={route('register')} className="font-semibold text-emerald-700 hover:text-emerald-900">
-                            Ro'yxatdan o'ting →
+                            {t("Ro'yxatdan o'ting →")}
                         </Link>
                     </p>
                 </div>

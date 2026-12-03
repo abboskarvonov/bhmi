@@ -46,7 +46,7 @@ class MenuController extends Controller
     public function edit(Menu $menu)
     {
         return Inertia::render('Menus/Edit', [
-            'menu' => $menu,
+            'menu' => $menu->withAllTranslations(),
         ]);
     }
 

@@ -8,7 +8,9 @@ import {
 import { FormHeader, FormSection } from "@/Components/Custom/Form";
 import SafeHtml from "@/Components/Custom/SafeHtml";
 import TimeAgo from "@/Components/Custom/TimeAgo";
+import { useViewLocale } from "@/Components/Custom/LocaleTabs";
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
+import { Translations } from "@/lib/i18n";
 import { About } from "@/types/about";
 import { Head } from "@inertiajs/react";
 
@@ -20,7 +22,13 @@ const SITE_PAGES: Record<string, string> = {
     "Tahririyat nizomi": "/statue",
 };
 
-function View({ about }: { about: About }) {
+type AboutTranslated = Omit<About, "name" | "content"> & {
+    name: Translations;
+    content: Translations;
+};
+
+function View({ about }: { about: AboutTranslated }) {
+    const { pick, tabs } = useViewLocale([about.name, about.content]);
     const sitePage = SITE_PAGES[about.type];
     const filePath =
         typeof about.file_url === "string" && about.file_url !== ""
@@ -29,15 +37,16 @@ function View({ about }: { about: About }) {
 
     return (
         <AuthenticatedLayout header={<h2>Jurnal ma'lumotlari</h2>}>
-            <Head title={`Ma'lumot - ${about.name}`} />
+            <Head title={`Ma'lumot - ${about.name.uz}`} />
 
             <div className="space-y-6">
                 <FormHeader
-                    title={about.name}
+                    title={pick(about.name)}
                     description={about.type}
                     backHref={route("abouts.index")}
                     actions={
                         <>
+                            {tabs}
                             {sitePage && <SiteLinkButton href={sitePage} />}
                             <EditButton href={route("abouts.edit", about.id)} />
                         </>
@@ -48,7 +57,7 @@ function View({ about }: { about: About }) {
                     <div className="xl:col-span-2">
                         <FormSection title="Kontent">
                             <SafeHtml
-                                html={about.content}
+                                html={pick(about.content)}
                                 className="rich-content text-sm text-gray-700"
                             />
                         </FormSection>

@@ -3,16 +3,22 @@
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ArticleSubmissionController;
+use App\Http\Controllers\BoardMemberController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\JournalIssueController;
+use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SubmissionController;
+use App\Http\Controllers\UiTranslationController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/lang/{locale}', LocaleController::class)->name('locale.switch');
+
 Route::get('/', [PageController::class, 'index'])->name('home');
+Route::get('/about', [PageController::class, 'about'])->name('about');
 Route::get('/members', [PageController::class, 'members'])->name('members');
 Route::get('/requirements', [PageController::class, 'requirements'])->name('requirements');
 Route::get('/statue', [PageController::class, 'statue'])->name('statue');
@@ -47,6 +53,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
         Route::resource('journal-issues', JournalIssueController::class);
         Route::put('/journal-issues/remove-file/{journal_issue}', [JournalIssueController::class, 'removeFile'])->name('journal-issues.removeFile');
 
+        Route::resource('board-members', BoardMemberController::class)->except('show');
+
         Route::resource('articles', ArticleController::class);
         Route::put('/articles/remove-file/{article}', [ArticleController::class, 'removeFile'])->name('articles.removeFile');
 
@@ -57,6 +65,10 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
         Route::get('users', [UserController::class, 'index'])->name('users.index');
         Route::patch('users/{user}/toggle-admin', [UserController::class, 'toggleAdmin'])->name('users.toggleAdmin');
+
+        Route::get('translations', [UiTranslationController::class, 'index'])->name('translations.index');
+        Route::put('translations', [UiTranslationController::class, 'update'])->name('translations.update');
+        Route::delete('translations', [UiTranslationController::class, 'reset'])->name('translations.reset');
     });
 });
 

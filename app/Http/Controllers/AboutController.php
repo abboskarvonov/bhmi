@@ -52,7 +52,7 @@ class AboutController extends Controller
     public function show(About $about)
     {
         return Inertia::render('Abouts/View', [
-            'about' => $about,
+            'about' => $about->withAllTranslations(),
         ]);
     }
 
@@ -62,7 +62,7 @@ class AboutController extends Controller
     public function edit(About $about)
     {
         return Inertia::render('Abouts/Edit', [
-            'about' => $about,
+            'about' => $about->withAllTranslations(),
         ]);
     }
 

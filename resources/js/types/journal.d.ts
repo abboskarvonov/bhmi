@@ -11,6 +11,7 @@ export interface Journal {
     updated_at?: string;
     _method?: string;
     articles: Article[];
+    articles_count?: number;
 }
 
 export interface JournalIndexProps {

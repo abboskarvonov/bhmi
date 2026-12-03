@@ -14,6 +14,9 @@ export type PageProps<
         isSuperAdmin: boolean;
     };
     pendingSubmissions: number;
+    locale: "uz" | "ru" | "en";
+    locales: ("uz" | "ru" | "en")[];
+    translations: Record<string, string>;
     flash?: {
         success?: string | null;
         error?: string | null;

@@ -21,11 +21,10 @@ class ArticleController extends Controller
         $direction = $request->query('direction') === 'desc' ? 'desc' : 'asc';
 
         $articles = Article::with('journal:id,name')
-            ->when($search !== '', function ($query) use ($search) {
-                $like = '%' . addcslashes($search, '%_\\') . '%';
-                $query->where(fn ($q) => $q->where('name', 'like', $like)->orWhere('author', 'like', $like));
-            })
-            ->when($sort, fn ($q) => $q->orderBy($sort, $direction), fn ($q) => $q->latest())
+            ->when($search !== '', fn ($query) => $query->where(
+                fn ($q) => $q->whereTranslationLike('name', $search)->orWhereTranslationLike('author', $search)
+            ))
+            ->when($sort, fn ($q) => $q->orderBy($sort === 'name' ? 'name->uz' : $sort, $direction), fn ($q) => $q->latest())
             ->orderByDesc('id')
             ->paginate(20)
             ->withQueryString();
@@ -71,7 +70,7 @@ class ArticleController extends Controller
     {
         $article->load('journal');
         return Inertia::render('Articles/View', [
-            'article' => $article
+            'article' => $article->withAllTranslations(),
         ]);
     }
 
@@ -84,7 +83,7 @@ class ArticleController extends Controller
         $journals = JournalIssue::all();
 
         return Inertia::render('Articles/Edit', [
-            'article' => $article,
+            'article' => $article->withAllTranslations(),
             'journals' => $journals
         ]);
     }

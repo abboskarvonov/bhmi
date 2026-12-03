@@ -2,14 +2,16 @@ import Footer from "@/Components/Main/Footer";
 import Header from "@/Components/Main/Header";
 import { LayoutProps } from "@/types";
 import { Head } from "@inertiajs/react";
-import React from "react";
+import { LOCALES, useTrans } from "@/lib/i18n";
 
-const SITE_NAME = "Buxgalteriya hisobi va moliyaviy iqtisod jurnali";
-const DEFAULT_DESCRIPTION =
-    "BHMI — Buxgalteriya hisobi va moliyaviy iqtisod ilmiy jurnali. Ilmiy maqolalar, tadqiqotlar va jurnal sonlarini o'qing.";
 const DEFAULT_OG_IMAGE = "/img/logo.webp";
 
 function MainLayout({ children, title, description, ogImage }: LayoutProps) {
+    const { t, ogLocale } = useTrans();
+    const SITE_NAME = t("Buxgalteriya hisobi va moliyaviy iqtisod jurnali");
+    const DEFAULT_DESCRIPTION = t(
+        "BHMI — Buxgalteriya hisobi va moliyaviy iqtisod ilmiy jurnali. Ilmiy maqolalar, tadqiqotlar va jurnal sonlarini o'qing.",
+    );
     const canonicalUrl =
         typeof window !== "undefined"
             ? window.location.origin + window.location.pathname
@@ -75,8 +77,19 @@ function MainLayout({ children, title, description, ogImage }: LayoutProps) {
                 <meta
                     head-key="og:locale"
                     property="og:locale"
-                    content="uz_UZ"
+                    content={ogLocale}
                 />
+
+                {/* Til versiyalari (?lang= orqali) */}
+                {LOCALES.map((code) => (
+                    <link
+                        key={code}
+                        head-key={`hreflang-${code}`}
+                        rel="alternate"
+                        hrefLang={code}
+                        href={`${canonicalUrl}?lang=${code}`}
+                    />
+                ))}
 
                 {/* Twitter Card */}
                 <meta

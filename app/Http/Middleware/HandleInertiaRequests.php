@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\ArticleSubmission;
+use App\Models\UiTranslation;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -40,6 +41,9 @@ class HandleInertiaRequests extends Middleware
             'pendingSubmissions' => fn () => $request->user()?->isAdmin
                 ? ArticleSubmission::where('status', 'pending')->count()
                 : 0,
+            'locale' => app()->getLocale(),
+            'locales' => config('app.available_locales'),
+            'translations' => fn () => UiTranslation::dictionary(app()->getLocale()),
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
                 'error' => fn () => $request->session()->get('error'),

@@ -1,36 +1,29 @@
-import {
-    Field,
-    FormActions,
-    FormHeader,
-    FormSection,
-    FormShell,
-} from "@/Components/Custom/Form";
-import { Input } from "@/Components/ui/input";
+import { FormActions, FormHeader, FormShell } from "@/Components/Custom/Form";
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
-import { Menu } from "@/types/menu";
+import { toTranslations, Translations } from "@/lib/i18n";
 import { Head, useForm } from "@inertiajs/react";
 import { toast } from "sonner";
+import MenuFields, { MenuFormData } from "./MenuFields";
 
-function Edit({ menu }: { menu: Menu }) {
-    const { data, setData, post, errors, processing } = useForm<Menu>({
-        id: menu.id,
-        name: menu.name,
+interface Props {
+    menu: { id: number; name: Translations; slug: string };
+}
+
+function Edit({ menu }: Props) {
+    const { data, setData, put, errors, processing } = useForm<MenuFormData>({
+        name: toTranslations(menu.name),
         slug: menu.slug,
-        created_at: menu.created_at,
-        updated_at: menu.updated_at,
-        _method: "PUT",
     });
 
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
-        post(route("menus.update", menu.id), {
-            forceFormData: true,
+        put(route("menus.update", menu.id), {
             onSuccess: () => {
                 toast.success("Menyu muvaffaqiyatli o'zgartirildi!");
             },
-            onError: (errors: any) => {
+            onError: () => {
                 toast.error("Xatolik yuz berdi!", {
-                    description: errors.message || "Qaytadan urinib ko'ring.",
+                    description: "Maydonlarni tekshirib, qaytadan urinib ko'ring.",
                 });
             },
         });
@@ -38,50 +31,16 @@ function Edit({ menu }: { menu: Menu }) {
 
     return (
         <AuthenticatedLayout header={<h2>Menyular</h2>}>
-            <Head title={`Menyuni o'zgartirish - ${menu.name}`} />
+            <Head title={`Menyuni o'zgartirish - ${menu.name.uz}`} />
 
             <FormShell onSubmit={submit}>
                 <FormHeader
                     title="Menyuni tahrirlash"
-                    description={menu.name}
+                    description={menu.name.uz}
                     backHref={route("menus.index")}
                 />
 
-                <div className="max-w-2xl">
-                    <FormSection title="Menyu ma'lumotlari">
-                        <Field
-                            label="Nomi"
-                            htmlFor="name"
-                            required
-                            error={errors.name}
-                        >
-                            <Input
-                                id="name"
-                                value={data.name}
-                                placeholder="Masalan: Jurnal haqida"
-                                onChange={(e) =>
-                                    setData("name", e.target.value)
-                                }
-                            />
-                        </Field>
-                        <Field
-                            label="Slug"
-                            htmlFor="slug"
-                            required
-                            hint="URL qismi: kichik lotin harflari va tire, masalan jurnal-haqida"
-                            error={errors.slug}
-                        >
-                            <Input
-                                id="slug"
-                                value={data.slug}
-                                placeholder="jurnal-haqida"
-                                onChange={(e) =>
-                                    setData("slug", e.target.value)
-                                }
-                            />
-                        </Field>
-                    </FormSection>
-                </div>
+                <MenuFields data={data} setData={setData} errors={errors} />
 
                 <FormActions
                     cancelHref={route("menus.index")}

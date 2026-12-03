@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Translatable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\Sluggable\HasSlug;
@@ -9,7 +10,9 @@ use Spatie\Sluggable\SlugOptions;
 
 class JournalIssue extends Model
 {
-    use HasFactory, HasSlug;
+    use HasFactory, HasSlug, Translatable;
+
+    public array $translatable = ['name'];
 
     protected $fillable = [
         'name',
@@ -21,7 +24,7 @@ class JournalIssue extends Model
     public function getSlugOptions(): SlugOptions
     {
         return SlugOptions::create()
-            ->generateSlugsFrom('name') // Slug qaysi maydondan yaratiladi
+            ->generateSlugsFrom(fn (self $m) => $m->getTranslation('name', 'uz')) // Slug o'zbekcha nomdan
             ->saveSlugsTo('slug')        // Slugni qaysi maydonga saqlash kerak
             ->doNotGenerateSlugsOnUpdate(); // Yangilashda slugni qayta yaratmaslik
     }

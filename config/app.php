@@ -88,6 +88,9 @@ return [
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
+    // Sayt tillari (birinchisi — asosiy, tarjima bo'lmasa shunga qaytadi)
+    'available_locales' => ['uz', 'ru', 'en'],
+
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 
     /*

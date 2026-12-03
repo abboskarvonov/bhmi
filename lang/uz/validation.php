@@ -1,0 +1,50 @@
+<?php
+
+return [
+    'accepted' => ':attribute qabul qilinişi kerak.',
+    'array' => ":attribute massiv bōlişi kerak.",
+    'boolean' => ":attribute rost yoki yolğon bōlişi kerak.",
+    'confirmed' => ':attribute tasdiği mos kelmadi.',
+    'current_password' => "Parol notōğri.",
+    'date' => ":attribute tōğri sana emas.",
+    'email' => ":attribute tōğri email manzil bōlişi kerak.",
+    'exists' => ':attribute topilmadi.',
+    'file' => ":attribute fayl bōlişi kerak.",
+    'image' => ":attribute rasm bōlişi kerak.",
+    'in' => ":attribute notōğri.",
+    'integer' => ":attribute butun son bōlişi kerak.",
+    'lowercase' => ":attribute kiçik harflarda bōlişi kerak.",
+    'max' => [
+        'array' => ":attribute :max tadan oşmasligi kerak.",
+        'file' => ':attribute :max KB dan oşmasligi kerak.',
+        'numeric' => ':attribute :max dan oşmasligi kerak.',
+        'string' => ':attribute :max belgidan oşmasligi kerak.',
+    ],
+    'mimes' => ":attribute quyidagi turdagi fayl bōlişi kerak: :values.",
+    'min' => [
+        'array' => ":attribute kamida :min ta bōlişi kerak.",
+        'file' => ":attribute kamida :min KB bōlişi kerak.",
+        'numeric' => ":attribute kamida :min bōlişi kerak.",
+        'string' => ":attribute kamida :min ta belgidan iborat bōlişi kerak.",
+    ],
+    'numeric' => ":attribute son bōlişi kerak.",
+    'password' => [
+        'letters' => ':attribute kamida bitta harfdan iborat bōlişi kerak.',
+        'mixed' => ':attribute kamida bitta katta va bitta kiçik harfdan iborat bōlişi kerak.',
+        'numbers' => ':attribute kamida bitta raqamdan iborat bōlişi kerak.',
+        'symbols' => ':attribute kamida bitta belgidan iborat bōlişi kerak.',
+        'uncompromised' => ":attribute maʼlumotlar sizib çiqişida uçragan. Boşqa parol tanlang.",
+    ],
+    'required' => ":attribute tōldirilişi şart.",
+    'string' => ":attribute matn bōlişi kerak.",
+    'unique' => ':attribute allaqaçon band.',
+    'uploaded' => ':attribute yuklanmadi.',
+    'url' => ":attribute tōğri havola bōlişi kerak.",
+
+    'attributes' => [
+        'name' => 'Ism',
+        'email' => 'Email',
+        'password' => 'Parol',
+        'current_password' => 'Joriy parol',
+    ],
+];

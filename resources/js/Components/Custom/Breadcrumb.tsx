@@ -1,5 +1,6 @@
 import { Link } from "@inertiajs/react";
 import { FaChevronRight, FaHouse } from "react-icons/fa6";
+import { useTrans } from "@/lib/i18n";
 
 interface BreadcrumbItem {
     label: string;
@@ -12,6 +13,7 @@ interface Props {
 }
 
 function Breadcrumb({ title, items = [] }: Props) {
+    const { t } = useTrans();
     return (
         <div className="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-800">
             {/* Diagonal stripe */}
@@ -30,14 +32,14 @@ function Breadcrumb({ title, items = [] }: Props) {
                 {/* Breadcrumb nav */}
                 <nav
                     className="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-emerald-300/60"
-                    aria-label="Breadcrumb"
+                    aria-label={t("Sahifa yo'li")}
                 >
                     <Link
                         href={route("home")}
                         className="flex items-center gap-1 transition-colors hover:text-emerald-300"
                     >
                         <FaHouse className="h-3 w-3" />
-                        Bosh sahifa
+                        {t("Bosh sahifa")}
                     </Link>
 
                     {items.map((item) => (

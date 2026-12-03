@@ -90,23 +90,28 @@ export function FormHeader({
 export function FormSection({
     title,
     description,
+    actions,
     children,
     className,
 }: {
     title: string;
     description?: string;
+    actions?: ReactNode;
     children: ReactNode;
     className?: string;
 }) {
     return (
         <section className="rounded-2xl border border-gray-200/80 bg-white shadow-sm">
-            <div className="border-b border-gray-100 px-5 py-4 sm:px-6">
-                <h2 className="font-semibold text-gray-900">{title}</h2>
-                {description && (
-                    <p className="mt-0.5 text-sm text-gray-500">
-                        {description}
-                    </p>
-                )}
+            <div className="flex flex-col gap-3 border-b border-gray-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                <div className="min-w-0">
+                    <h2 className="font-semibold text-gray-900">{title}</h2>
+                    {description && (
+                        <p className="mt-0.5 text-sm text-gray-500">
+                            {description}
+                        </p>
+                    )}
+                </div>
+                {actions && <div className="shrink-0">{actions}</div>}
             </div>
             <div className={cn("space-y-5 p-5 sm:p-6", className)}>
                 {children}

@@ -20,8 +20,8 @@ class JournalIssueController extends Controller
         $direction = $request->query('direction') === 'desc' ? 'desc' : 'asc';
 
         $journals = JournalIssue::query()
-            ->when($search !== '', fn ($q) => $q->where('name', 'like', '%' . addcslashes($search, '%_\\') . '%'))
-            ->when($sort, fn ($q) => $q->orderBy($sort, $direction), fn ($q) => $q->latest())
+            ->when($search !== '', fn ($q) => $q->whereTranslationLike('name', $search))
+            ->when($sort, fn ($q) => $q->orderBy($sort === 'name' ? 'name->uz' : $sort, $direction), fn ($q) => $q->latest())
             ->orderByDesc('id')
             ->paginate(20)
             ->withQueryString();
@@ -67,7 +67,7 @@ class JournalIssueController extends Controller
             ->orderBy('id')]);
 
         return Inertia::render('JournalIssues/View', [
-            'journal_issue' => $journal_issue,
+            'journal_issue' => $journal_issue->withAllTranslations(),
         ]);
     }
 
@@ -77,7 +77,7 @@ class JournalIssueController extends Controller
     public function edit(JournalIssue $journal_issue)
     {
         return Inertia::render('JournalIssues/Edit', [
-            'journal_issue' => $journal_issue
+            'journal_issue' => $journal_issue->withAllTranslations(),
         ]);
     }
 

@@ -5,6 +5,7 @@ import { stripHtml } from "@/lib/utils";
 import { About } from "@/types/about";
 import { Article } from "@/types/article";
 import { Journal } from "@/types/journal";
+import { useTrans } from "@/lib/i18n";
 
 interface Props {
     about: About | null;
@@ -19,12 +20,13 @@ export default function Welcome({
     latest_journal,
     articles,
 }: Props) {
+    const { t } = useTrans();
     const description = about?.content
         ? stripHtml(about.content, 160)
-        : "BHMI — Buxgalteriya hisobi va moliyaviy iqtisod ilmiy jurnali. Ilmiy maqolalar va tadqiqotlarni o'qing.";
+        : undefined;
 
     return (
-        <MainLayout title="Bosh sahifa" description={description}>
+        <MainLayout title={t("Bosh sahifa")} description={description}>
             <Hero latest_journal={latest_journal} />
             <Main about={about} journals={journals} articles={articles} />
         </MainLayout>

@@ -5,6 +5,7 @@ import { format } from "date-fns";
 import { FaArrowRight, FaCalendarDays, FaPlus } from "react-icons/fa6";
 import { FiFileText } from "react-icons/fi";
 
+import { useTrans } from "@/lib/i18n";
 interface Submission {
     id: number;
     name: string;
@@ -35,12 +36,13 @@ const statusConfig = {
 };
 
 function Index({ submissions }: Props) {
+    const { t } = useTrans();
     return (
         <MainLayout
-            title="Mening maqolalarim"
-            description="Yuborilgan maqolalarim va ularning holati."
+            title={t("Mening maqolalarim")}
+            description={t("Yuborilgan maqolalarim va ularning holati.")}
         >
-            <Breadcrumb title="Mening maqolalarim" />
+            <Breadcrumb title={t("Mening maqolalarim")} />
 
             <div className="container mx-auto max-w-4xl px-6 py-16 lg:px-4">
                 {/* Header */}
@@ -48,7 +50,7 @@ function Index({ submissions }: Props) {
                     <div className="flex items-center gap-3">
                         <div className="h-8 w-1 rounded-full bg-gradient-to-b from-emerald-700 to-teal-600" />
                         <h1 className="text-2xl font-bold text-gray-900">
-                            Yuborilgan maqolalar
+                            {t("Yuborilgan maqolalar")}
                         </h1>
                         <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-sm font-semibold text-emerald-800">
                             {submissions.length}
@@ -59,19 +61,19 @@ function Index({ submissions }: Props) {
                         className="flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-800"
                     >
                         <FaPlus className="h-3.5 w-3.5" />
-                        Yangi maqola
+                        {t("Yangi maqola")}
                     </Link>
                 </div>
 
                 {submissions.length === 0 ? (
                     <div className="rounded-2xl border border-dashed border-gray-200 bg-gray-50 py-20 text-center">
                         <FiFileText className="mx-auto mb-4 h-12 w-12 text-gray-300" />
-                        <p className="text-gray-500">Hali maqola yubormagansiz</p>
+                        <p className="text-gray-500">{t("Hali maqola yubormagansiz")}</p>
                         <Link
                             href={route("submissions.create")}
                             className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-emerald-700 hover:text-emerald-900"
                         >
-                            Birinchi maqolani yuborish
+                            {t("Birinchi maqolani yuborish")}
                             <FaArrowRight className="h-3 w-3" />
                         </Link>
                     </div>
@@ -99,20 +101,20 @@ function Index({ submissions }: Props) {
                                             <span
                                                 className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${status.className}`}
                                             >
-                                                {status.label}
+                                                {t(status.label)}
                                             </span>
                                         </div>
 
                                         {item.comment && (
                                             <div className="mt-4 rounded-xl bg-gray-50 px-4 py-3 text-sm text-gray-600">
-                                                <span className="font-medium text-gray-700">Izohim: </span>
+                                                <span className="font-medium text-gray-700">{t("Izohim")}: </span>
                                                 {item.comment}
                                             </div>
                                         )}
 
                                         {item.admin_note && (
                                             <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-                                                <span className="font-medium">Admin izohi: </span>
+                                                <span className="font-medium">{t("Admin izohi")}: </span>
                                                 {item.admin_note}
                                             </div>
                                         )}
@@ -126,7 +128,7 @@ function Index({ submissions }: Props) {
                                                     className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 hover:text-emerald-900"
                                                 >
                                                     <FiFileText className="h-4 w-4" />
-                                                    Faylni ko'rish
+                                                    {t("Faylni ko'rish")}
                                                 </a>
                                             </div>
                                         )}

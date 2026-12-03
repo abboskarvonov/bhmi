@@ -2,7 +2,9 @@ import { Head, Link, useForm } from '@inertiajs/react';
 import { FormEventHandler, useState } from 'react';
 import { FiEye, FiEyeOff, FiLock, FiMail, FiUser } from 'react-icons/fi';
 
+import { useTrans } from "@/lib/i18n";
 export default function Register() {
+    const { t } = useTrans();
     const { data, setData, post, processing, errors, reset } = useForm({
         name: '',
         email: '',
@@ -22,7 +24,7 @@ export default function Register() {
 
     return (
         <div className="flex min-h-screen">
-            <Head title="Ro'yxatdan o'tish" />
+            <Head title={t("Ro'yxatdan o'tish")} />
 
             {/* Left — branding */}
             <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-800 p-12 lg:flex lg:w-1/2">
@@ -42,8 +44,8 @@ export default function Register() {
                         <img src="/img/logo_min.webp" className="w-10" alt="BHMI" width={40} height={40} />
                     </div>
                     <div>
-                        <p className="font-bold text-white">Journal of Accounting</p>
-                        <p className="text-sm text-emerald-200">and Financial Economics</p>
+                        <p className="font-bold text-white">{t("Buxgalteriya hisobi")}</p>
+                        <p className="text-sm text-emerald-200">{t("va moliyaviy iqtisod jurnali")}</p>
                     </div>
                 </Link>
 
@@ -51,17 +53,17 @@ export default function Register() {
                 <div className="relative space-y-4">
                     <div className="h-1 w-16 rounded-full bg-gradient-to-r from-emerald-300 to-teal-200" />
                     <h2 className="text-3xl font-extrabold text-white">
-                        Qo'shiling!
+                        {t("Qo'shiling!")}
                     </h2>
                     <p className="max-w-xs text-emerald-200/80">
-                        Ro'yxatdan o'tib ilmiy maqolalaringizni jurnal tahririyatiga yuboring.
+                        {t("Ro'yxatdan o'tib ilmiy maqolalaringizni jurnal tahririyatiga yuboring.")}
                     </p>
                     {/* Feature list */}
                     <ul className="space-y-2 pt-2">
                         {[
-                            'Maqola yuborish imkoniyati',
-                            'Ariza holati kuzatish',
-                            'Admin izohlari ko\'rish',
+                            t("Maqola yuborish imkoniyati"),
+                            t("Ariza holati kuzatish"),
+                            t("Admin izohlari ko'rish"),
                         ].map((item) => (
                             <li key={item} className="flex items-center gap-2 text-sm text-emerald-100">
                                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
@@ -72,7 +74,7 @@ export default function Register() {
                 </div>
 
                 <p className="relative text-xs text-emerald-300/60">
-                    © {new Date().getFullYear()} BHMI — Buxgalteriya hisobi va moliyaviy iqtisod jurnali
+                    © {new Date().getFullYear()} BHMI — {t("Buxgalteriya hisobi va moliyaviy iqtisod jurnali")}
                 </p>
             </div>
 
@@ -88,11 +90,11 @@ export default function Register() {
 
                 <div className="w-full max-w-md">
                     <div className="mb-8">
-                        <h1 className="text-2xl font-extrabold text-gray-900">Ro'yxatdan o'tish</h1>
+                        <h1 className="text-2xl font-extrabold text-gray-900">{t("Ro'yxatdan o'tish")}</h1>
                         <p className="mt-1 text-sm text-gray-500">
-                            Hisobingiz bormi?{' '}
+                            {t("Hisobingiz bormi?")}{' '}
                             <Link href={route('login')} className="font-semibold text-emerald-700 hover:text-emerald-900">
-                                Kirish
+                                {t("Kirish")}
                             </Link>
                         </p>
                     </div>
@@ -101,7 +103,7 @@ export default function Register() {
                         {/* Name */}
                         <div>
                             <label htmlFor="name" className="mb-1.5 block text-sm font-semibold text-gray-700">
-                                Ism familiya
+                                {t("Ism familiya")}
                             </label>
                             <div className="relative">
                                 <FiUser className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
@@ -112,7 +114,7 @@ export default function Register() {
                                     onChange={(e) => setData('name', e.target.value)}
                                     autoComplete="name"
                                     autoFocus
-                                    placeholder="Ism va familiyangiz"
+                                    placeholder={t("Ism va familiyangiz")}
                                     className="w-full rounded-xl border border-gray-200 py-3 pl-10 pr-4 text-sm text-gray-800 placeholder-gray-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                                 />
                             </div>
@@ -122,7 +124,7 @@ export default function Register() {
                         {/* Email */}
                         <div>
                             <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-gray-700">
-                                Email manzil
+                                {t("Email manzil")}
                             </label>
                             <div className="relative">
                                 <FiMail className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
@@ -142,7 +144,7 @@ export default function Register() {
                         {/* Password */}
                         <div>
                             <label htmlFor="password" className="mb-1.5 block text-sm font-semibold text-gray-700">
-                                Parol
+                                {t("Parol")}
                             </label>
                             <div className="relative">
                                 <FiLock className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
@@ -152,7 +154,7 @@ export default function Register() {
                                     value={data.password}
                                     onChange={(e) => setData('password', e.target.value)}
                                     autoComplete="new-password"
-                                    placeholder="Kamida 8 ta belgi"
+                                    placeholder={t("Kamida 8 ta belgi")}
                                     className="w-full rounded-xl border border-gray-200 py-3 pl-10 pr-10 text-sm text-gray-800 placeholder-gray-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                                 />
                                 <button
@@ -169,7 +171,7 @@ export default function Register() {
                         {/* Confirm Password */}
                         <div>
                             <label htmlFor="password_confirmation" className="mb-1.5 block text-sm font-semibold text-gray-700">
-                                Parolni tasdiqlang
+                                {t("Parolni tasdiqlang")}
                             </label>
                             <div className="relative">
                                 <FiLock className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
@@ -179,7 +181,7 @@ export default function Register() {
                                     value={data.password_confirmation}
                                     onChange={(e) => setData('password_confirmation', e.target.value)}
                                     autoComplete="new-password"
-                                    placeholder="Parolni qayta kiriting"
+                                    placeholder={t("Parolni qayta kiriting")}
                                     className="w-full rounded-xl border border-gray-200 py-3 pl-10 pr-10 text-sm text-gray-800 placeholder-gray-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                                 />
                                 <button
@@ -201,14 +203,14 @@ export default function Register() {
                             disabled={processing}
                             className="w-full rounded-xl bg-emerald-700 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
                         >
-                            {processing ? 'Ro\'yxatdan o\'tilmoqda...' : 'Ro\'yxatdan o\'tish'}
+                            {processing ? t("Ro'yxatdan o'tilmoqda...") : t("Ro'yxatdan o'tish")}
                         </button>
                     </form>
 
                     <p className="mt-6 text-center text-sm text-gray-500">
-                        Allaqachon ro'yxatdan o'tganmisiz?{' '}
+                        {t("Allaqachon ro'yxatdan o'tganmisiz?")}{' '}
                         <Link href={route('login')} className="font-semibold text-emerald-700 hover:text-emerald-900">
-                            Kirish →
+                            {t("Kirish →")}
                         </Link>
                     </p>
                 </div>

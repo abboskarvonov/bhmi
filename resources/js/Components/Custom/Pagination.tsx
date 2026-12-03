@@ -3,6 +3,7 @@ import { Paginated } from "@/types/pagination";
 import { Link } from "@inertiajs/react";
 import clsx from "clsx";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa6";
+import { useTrans } from "@/lib/i18n";
 
 type PageItem = number | "dots-left" | "dots-right";
 
@@ -38,9 +39,10 @@ const publicClasses = {
 
 function Pagination({
     meta,
-    label = "ta",
+    label,
     variant = "admin",
 }: PaginationProps) {
+    const { t } = useTrans();
     const isPublic = variant === "public";
     const { current_page, last_page, total, from, to, first_page_url } = meta;
 
@@ -63,26 +65,26 @@ function Pagination({
                         <span className="font-semibold text-gray-700 dark:text-gray-200">
                             {from}–{to}
                         </span>{" "}
-                        / jami{" "}
+                        / {t("jami")}{" "}
                         <span className="font-semibold text-gray-700 dark:text-gray-200">
                             {total}
                         </span>{" "}
-                        {label}
+                        {label ?? t("ta")}
                     </>
                 ) : (
-                    "Ma'lumot yo'q"
+                    t("Ma'lumot yo'q")
                 )}
             </p>
 
             {last_page > 1 && (
                 <nav
-                    aria-label="Sahifalash"
+                    aria-label={t("Sahifalash")}
                     className="flex items-center gap-1"
                 >
                     <PageButton
                         isPublic={isPublic}
                         href={hasPrev ? pageUrl(current_page - 1) : null}
-                        ariaLabel="Oldingi sahifa"
+                        ariaLabel={t("Oldingi sahifa")}
                     >
                         <FaAngleLeft />
                     </PageButton>
@@ -100,7 +102,7 @@ function Pagination({
                                     key={item}
                                     href={pageUrl(item)}
                                     active={item === current_page}
-                                    ariaLabel={`${item}-sahifa`}
+                                    ariaLabel={t(":page-sahifa", { page: item })}
                                 >
                                     {item}
                                 </PageButton>
@@ -118,7 +120,7 @@ function Pagination({
                     <PageButton
                         isPublic={isPublic}
                         href={hasNext ? pageUrl(current_page + 1) : null}
-                        ariaLabel="Keyingi sahifa"
+                        ariaLabel={t("Keyingi sahifa")}
                     >
                         <FaAngleRight />
                     </PageButton>
