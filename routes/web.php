@@ -11,6 +11,7 @@ use App\Http\Controllers\MenuController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SubmissionController;
+use App\Http\Controllers\SiteSettingController;
 use App\Http\Controllers\UiTranslationController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -65,6 +66,10 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
         Route::get('users', [UserController::class, 'index'])->name('users.index');
         Route::patch('users/{user}/toggle-admin', [UserController::class, 'toggleAdmin'])->name('users.toggleAdmin');
+
+        Route::get('settings', [SiteSettingController::class, 'edit'])->name('settings.edit');
+        Route::post('settings/hero-image', [SiteSettingController::class, 'updateHeroImage'])->name('settings.hero.update');
+        Route::delete('settings/hero-image', [SiteSettingController::class, 'destroyHeroImage'])->name('settings.hero.destroy');
 
         Route::get('translations', [UiTranslationController::class, 'index'])->name('translations.index');
         Route::put('translations', [UiTranslationController::class, 'update'])->name('translations.update');

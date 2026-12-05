@@ -12,6 +12,7 @@ interface Props {
     journals: Journal[];
     latest_journal: Journal | null;
     articles: Article[];
+    hero_image: string;
 }
 
 export default function Welcome({
@@ -19,6 +20,7 @@ export default function Welcome({
     journals,
     latest_journal,
     articles,
+    hero_image,
 }: Props) {
     const { t } = useTrans();
     const description = about?.content
@@ -27,7 +29,7 @@ export default function Welcome({
 
     return (
         <MainLayout title={t("Bosh sahifa")} description={description}>
-            <Hero latest_journal={latest_journal} />
+            <Hero latest_journal={latest_journal} image={hero_image} />
             <Main about={about} journals={journals} articles={articles} />
         </MainLayout>
     );

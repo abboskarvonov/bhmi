@@ -23,7 +23,14 @@ const stats = [
     },
 ];
 
-function Hero({ latest_journal }: { latest_journal: Journal | null }) {
+function Hero({
+    latest_journal,
+    image = "/img/page.webp",
+}: {
+    latest_journal: Journal | null;
+    /** Admin paneldagi "Sayt sozlamalari"dan boshqariladi */
+    image?: string;
+}) {
     const { t } = useTrans();
     return (
         <section
@@ -169,7 +176,7 @@ function Hero({ latest_journal }: { latest_journal: Journal | null }) {
                         {/* Frame ring */}
                         <div className="relative rounded-2xl p-1 ring-1 ring-white/10">
                             <img
-                                src="/img/page.webp"
+                                src={image}
                                 className="h-[460px] w-full rounded-xl object-cover shadow-2xl lg:h-[520px]"
                                 alt={t("BHMI jurnal sahifasi")}
                                 width={480}
