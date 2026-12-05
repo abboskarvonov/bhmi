@@ -15,7 +15,7 @@ import { BoardGroup } from "@/types/board";
 export const GROUP_LABELS: Record<BoardGroup, { title: string; hint: string }> = {
     editorial: {
         title: "Tahririyat jamoasi",
-        hint: "Bosh muharrir, oʻrinbosar, masʼul kotib va boshqalar",
+        hint: "Kengash raisi, bosh muharrir, oʻrinbosar, masʼul kotib va boshqalar",
     },
     leadership: {
         title: "Tahrir kengashi rahbariyati",

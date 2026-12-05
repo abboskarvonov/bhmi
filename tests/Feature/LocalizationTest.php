@@ -172,7 +172,7 @@ class LocalizationTest extends TestCase
         $this->get('/about?lang=en')->assertOk()->assertInertia(fn (Assert $page) => $page
             ->component('AboutUs')
             ->where('about.name', 'About the journal')
-            ->where('stats.members', 34)
+            ->where('stats.members', 42)
             ->has('leaders', 2));
     }
 }

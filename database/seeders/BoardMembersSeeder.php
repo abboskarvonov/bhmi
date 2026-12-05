@@ -42,9 +42,16 @@ class BoardMembersSeeder extends Seeder
         $degree = fn (string $d, string $r) => collect($labels)
             ->map(fn ($l) => "{$l['degree'][$d]}, {$l['rank'][$r]}")->all();
 
+        // Tartib jurnal muqovasidagidek: tahrir kengashi raisi eng birinchi
         $rows = [
             [
                 'group' => 'editorial', 'is_featured' => true,
+                'position' => ['uz' => 'Tahrir kengashi raisi', 'ru' => 'Председатель редакционного совета', 'en' => 'Chairman of the Editorial Board'],
+                'name' => ['uz' => 'Poʻlatov Muxiddin Egamberdiyevich', 'ru' => 'Пулатов Мухиддин Эгамбердиевич', 'en' => 'Pulatov Mukhiddin Egamberdievich'],
+                'degree' => $degree('dsc', 'prof'),
+            ],
+            [
+                'group' => 'editorial',
                 'position' => ['uz' => 'Bosh muharrir', 'ru' => 'Главный редактор', 'en' => 'Editor-in-Chief'],
                 'name' => ['uz' => 'Urazov Komil Baxromovich', 'ru' => 'Уразов Комил Бахромович', 'en' => 'Urazov Komil Bakhromovich'],
                 'degree' => $degree('dsc', 'prof'),
@@ -52,7 +59,7 @@ class BoardMembersSeeder extends Seeder
             [
                 'group' => 'editorial',
                 'position' => ['uz' => 'Bosh muharrir oʻrinbosari', 'ru' => 'Заместитель главного редактора', 'en' => 'Deputy Editor-in-Chief'],
-                'name' => ['uz' => 'Shirinov Uchqun Abduxalilovich', 'ru' => 'Ширинов Учкун Абдухалилович', 'en' => 'Shirinov Uchkun Abdukhalilovich'],
+                'name' => ['uz' => 'Shirinov Ulugʻbek Abdulazizovich', 'ru' => 'Ширинов Улугбек Абдулазизович', 'en' => 'Shirinov Ulugbek Abdulazizovich'],
                 'degree' => $degree('phd', 'doc'),
             ],
             [
@@ -65,12 +72,6 @@ class BoardMembersSeeder extends Seeder
                 'group' => 'editorial',
                 'position' => ['uz' => 'Veb-administrator', 'ru' => 'Веб-администратор', 'en' => 'Webmaster'],
                 'name' => ['uz' => 'Karvonov Abbos Rustam oʻgʻli', 'ru' => 'Карвонов Аббос Рустам угли', 'en' => 'Karvonov Abbos Rustam ugli'],
-            ],
-            [
-                'group' => 'leadership',
-                'position' => ['uz' => 'Tahrir kengashi raisi', 'ru' => 'Председатель редакционного совета', 'en' => 'Chairman of the Editorial Board'],
-                'name' => ['uz' => 'Poʻlatov Muhiddin Egamberdiyevich', 'ru' => 'Пулатов Мухиддин Эгамбердиевич', 'en' => 'Pulatov Mukhiddin Egamberdievich'],
-                'degree' => $degree('dsc', 'prof'),
             ],
         ];
 

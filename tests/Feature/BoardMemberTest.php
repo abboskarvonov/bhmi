@@ -23,9 +23,12 @@ class BoardMemberTest extends TestCase
         $this->seed(BoardMembersSeeder::class);
         $count = BoardMember::count();
 
-        $this->assertSame(34, $count);
+        $this->assertSame(42, $count);
         $this->assertSame(1, BoardMember::where('is_featured', true)->count());
-        $this->assertSame('Şirinov Uçqun Abduxaliloviç', BoardMember::where('sort_order', 2)->first()->getTranslation('name', 'uz'));
+        $chair = BoardMember::where('sort_order', 1)->first();
+        $this->assertTrue($chair->is_featured);
+        $this->assertSame('Tahrir kengaşi raisi', $chair->getTranslation('position', 'uz'));
+        $this->assertSame('Şirinov Uluğbek Abdulazizoviç', BoardMember::where('sort_order', 3)->first()->getTranslation('name', 'uz'));
 
         $this->seed(BoardMembersSeeder::class); // qayta ishga tushsa takrorlamaydi
         $this->assertSame($count, BoardMember::count());
@@ -37,11 +40,12 @@ class BoardMemberTest extends TestCase
 
         $this->get('/members?lang=ru')->assertInertia(fn (Assert $page) => $page
             ->component('Members')
-            ->has('board.editorial', 4)
-            ->has('board.leadership', 1)
-            ->has('board.member', 29)
-            ->where('board.editorial.0.position', 'Главный редактор')
-            ->where('board.leadership.0.name', 'Пулатов Мухиддин Эгамбердиевич'));
+            ->has('board.editorial', 5)
+            ->missing('board.leadership')
+            ->has('board.member', 37)
+            ->where('board.editorial.0.position', 'Председатель редакционного совета')
+            ->where('board.editorial.0.name', 'Пулатов Мухиддин Эгамбердиевич')
+            ->where('board.editorial.1.position', 'Главный редактор'));
     }
 
     public function test_admin_crud(): void
