@@ -305,8 +305,8 @@
       "_vendor-inertia-C8KvPTyQ.js"
     ]
   },
-  "_useDeleteItem-DFjJhiDm.js": {
-    "file": "assets/useDeleteItem-DFjJhiDm.js",
+  "_useDeleteItem-DbvjJil9.js": {
+    "file": "assets/useDeleteItem-DbvjJil9.js",
     "name": "useDeleteItem",
     "imports": [
       "_vendor-tiptap-uQ2I89Ad.js",
@@ -402,7 +402,7 @@
     ]
   },
   "resources/js/Pages/Abouts/Create.tsx": {
-    "file": "assets/Create-Cap5Wij6.js",
+    "file": "assets/Create-C4YgGMjm.js",
     "name": "Create",
     "src": "resources/js/Pages/Abouts/Create.tsx",
     "isDynamicEntry": true,
@@ -430,7 +430,7 @@
     ]
   },
   "resources/js/Pages/Abouts/Edit.tsx": {
-    "file": "assets/Edit-DaobYEis.js",
+    "file": "assets/Edit-BhKGeMWf.js",
     "name": "Edit",
     "src": "resources/js/Pages/Abouts/Edit.tsx",
     "isDynamicEntry": true,
@@ -458,14 +458,14 @@
     ]
   },
   "resources/js/Pages/Abouts/Index.tsx": {
-    "file": "assets/Index-CQDHC25r.js",
+    "file": "assets/Index-D_WJXQr9.js",
     "name": "Index",
     "src": "resources/js/Pages/Abouts/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-tiptap-uQ2I89Ad.js",
       "_DeleteModal-C7WjcCPv.js",
-      "_useDeleteItem-DFjJhiDm.js",
+      "_useDeleteItem-DbvjJil9.js",
       "_index-DW7ZpwZF.js",
       "_button-CFBvwk7c.js",
       "_useTable-CE1_ffGz.js",
@@ -654,7 +654,7 @@
     ]
   },
   "resources/js/Pages/Articles/Create.tsx": {
-    "file": "assets/Create-ChL1F8s8.js",
+    "file": "assets/Create-BRk7XY5h.js",
     "name": "Create",
     "src": "resources/js/Pages/Articles/Create.tsx",
     "isDynamicEntry": true,
@@ -682,7 +682,7 @@
     ]
   },
   "resources/js/Pages/Articles/Edit.tsx": {
-    "file": "assets/Edit-WU6ch9bR.js",
+    "file": "assets/Edit-O_ApkCHl.js",
     "name": "Edit",
     "src": "resources/js/Pages/Articles/Edit.tsx",
     "isDynamicEntry": true,
@@ -710,13 +710,13 @@
     ]
   },
   "resources/js/Pages/Articles/Index.tsx": {
-    "file": "assets/Index-DohttMQL.js",
+    "file": "assets/Index-5A3s5fkR.js",
     "name": "Index",
     "src": "resources/js/Pages/Articles/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-tiptap-uQ2I89Ad.js",
-      "_useDeleteItem-DFjJhiDm.js",
+      "_useDeleteItem-DbvjJil9.js",
       "_useServerTable-Xh6Z-a7w.js",
       "_vendor-inertia-C8KvPTyQ.js",
       "_AuthenticatedLayout-9gblE48b.js",
@@ -882,7 +882,7 @@
     ]
   },
   "resources/js/Pages/BoardMembers/BoardMemberFields.tsx": {
-    "file": "assets/BoardMemberFields-C1uvZCC3.js",
+    "file": "assets/BoardMemberFields-CE9MPKwi.js",
     "name": "BoardMemberFields",
     "src": "resources/js/Pages/BoardMembers/BoardMemberFields.tsx",
     "isDynamicEntry": true,
@@ -904,7 +904,7 @@
     ]
   },
   "resources/js/Pages/BoardMembers/Create.tsx": {
-    "file": "assets/Create-D-0AZ9M8.js",
+    "file": "assets/Create-BtA1nbFR.js",
     "name": "Create",
     "src": "resources/js/Pages/BoardMembers/Create.tsx",
     "isDynamicEntry": true,
@@ -931,7 +931,7 @@
     ]
   },
   "resources/js/Pages/BoardMembers/Edit.tsx": {
-    "file": "assets/Edit-3IKDVh9p.js",
+    "file": "assets/Edit-d1Xz1f8k.js",
     "name": "Edit",
     "src": "resources/js/Pages/BoardMembers/Edit.tsx",
     "isDynamicEntry": true,
@@ -958,7 +958,7 @@
     ]
   },
   "resources/js/Pages/BoardMembers/Index.tsx": {
-    "file": "assets/Index-Dw8E3yE6.js",
+    "file": "assets/Index-BhrVWH-G.js",
     "name": "Index",
     "src": "resources/js/Pages/BoardMembers/Index.tsx",
     "isDynamicEntry": true,
@@ -1053,7 +1053,7 @@
     ]
   },
   "resources/js/Pages/JournalIssues/Create.tsx": {
-    "file": "assets/Create-CK8tgDK9.js",
+    "file": "assets/Create-DOy2mKMN.js",
     "name": "Create",
     "src": "resources/js/Pages/JournalIssues/Create.tsx",
     "isDynamicEntry": true,
@@ -1079,7 +1079,7 @@
     ]
   },
   "resources/js/Pages/JournalIssues/Edit.tsx": {
-    "file": "assets/Edit-BPp2UqYK.js",
+    "file": "assets/Edit-Bug5GAms.js",
     "name": "Edit",
     "src": "resources/js/Pages/JournalIssues/Edit.tsx",
     "isDynamicEntry": true,
@@ -1105,13 +1105,13 @@
     ]
   },
   "resources/js/Pages/JournalIssues/Index.tsx": {
-    "file": "assets/Index-BJxb82kA.js",
+    "file": "assets/Index-DvKMQBQo.js",
     "name": "Index",
     "src": "resources/js/Pages/JournalIssues/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-tiptap-uQ2I89Ad.js",
-      "_useDeleteItem-DFjJhiDm.js",
+      "_useDeleteItem-DbvjJil9.js",
       "_useServerTable-Xh6Z-a7w.js",
       "_vendor-utils-CmqhdFuQ.js",
       "_vendor-inertia-C8KvPTyQ.js",
@@ -1202,7 +1202,7 @@
     ]
   },
   "resources/js/Pages/Members.tsx": {
-    "file": "assets/Members-ByWHDhzF.js",
+    "file": "assets/Members-CObtE3Gi.js",
     "name": "Members",
     "src": "resources/js/Pages/Members.tsx",
     "isDynamicEntry": true,
@@ -1226,7 +1226,7 @@
     ]
   },
   "resources/js/Pages/Menus/Create.tsx": {
-    "file": "assets/Create-CntvpBs7.js",
+    "file": "assets/Create-B2kl1gIW.js",
     "name": "Create",
     "src": "resources/js/Pages/Menus/Create.tsx",
     "isDynamicEntry": true,
@@ -1252,7 +1252,7 @@
     ]
   },
   "resources/js/Pages/Menus/Edit.tsx": {
-    "file": "assets/Edit-Bqj_qPVr.js",
+    "file": "assets/Edit-CYSfpDoM.js",
     "name": "Edit",
     "src": "resources/js/Pages/Menus/Edit.tsx",
     "isDynamicEntry": true,
@@ -1278,14 +1278,14 @@
     ]
   },
   "resources/js/Pages/Menus/Index.tsx": {
-    "file": "assets/Index-MF9bzjGK.js",
+    "file": "assets/Index-BOskPNvR.js",
     "name": "Index",
     "src": "resources/js/Pages/Menus/Index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-tiptap-uQ2I89Ad.js",
       "_DeleteModal-C7WjcCPv.js",
-      "_useDeleteItem-DFjJhiDm.js",
+      "_useDeleteItem-DbvjJil9.js",
       "_index-DW7ZpwZF.js",
       "_button-CFBvwk7c.js",
       "_useTable-CE1_ffGz.js",
@@ -1634,7 +1634,7 @@
     ]
   },
   "resources/js/app.tsx": {
-    "file": "assets/app-DdJJmFCa.js",
+    "file": "assets/app-CqxP-2m4.js",
     "name": "app",
     "src": "resources/js/app.tsx",
     "isEntry": true,

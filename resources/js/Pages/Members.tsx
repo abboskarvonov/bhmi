@@ -24,16 +24,11 @@ const initials = (name: string) =>
         .map((w) => w[0]?.toUpperCase())
         .join("");
 
-function SectionTitle({ title, count }: { title: string; count?: number }) {
+function SectionTitle({ title }: { title: string }) {
     return (
         <div className="mb-10 flex flex-col items-center text-center">
             <h2 className="text-balance text-2xl font-bold text-gray-900 sm:text-[1.75rem]">
                 {title}
-                {count != null && (
-                    <span className="ml-2 align-middle text-base font-semibold tabular-nums text-emerald-700">
-                        {count}
-                    </span>
-                )}
             </h2>
             <span className="mt-3 h-1 w-12 rounded-full bg-gradient-to-r from-emerald-700 to-teal-500" />
         </div>
@@ -245,10 +240,7 @@ function Members({ member, articles, board }: Props) {
             {members.length > 0 && (
                 <section className="px-4 py-16 sm:px-6">
                     <div className="mx-auto max-w-6xl">
-                        <SectionTitle
-                            title={t("Tahririyat hay'ati va jamoatchilik kengashi a'zolari")}
-                            count={members.length}
-                        />
+                        <SectionTitle title={t("Tahririyat hay'ati va jamoatchilik kengashi a'zolari")} />
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                             {members.map((m) => (
                                 <MemberCard key={m.id} m={m} />
