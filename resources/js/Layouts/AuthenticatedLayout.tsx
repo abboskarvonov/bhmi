@@ -18,6 +18,7 @@ import {
     FiExternalLink,
     FiFileText,
     FiGlobe,
+    FiImage,
     FiGrid,
     FiInbox,
     FiInfo,
@@ -115,6 +116,12 @@ function useNavigation(): NavSection[] {
                     href: route("menus.index"),
                     icon: FiList,
                     active: current("menus.*"),
+                },
+                {
+                    label: "Sayt sozlamalari",
+                    href: route("settings.edit"),
+                    icon: FiImage,
+                    active: current("settings.*"),
                 },
                 {
                     label: "Tarjimalar",

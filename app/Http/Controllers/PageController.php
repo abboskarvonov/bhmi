@@ -23,7 +23,8 @@ class PageController extends Controller
             'about' => $about,
             'journals' => $journals,
             'latest_journal' => $journals->first(),
-            'articles' => $articles
+            'articles' => $articles,
+            'hero_image' => SiteSettingController::heroImageUrl(),
         ]);
     }
 
