@@ -36,9 +36,8 @@ class PageController extends Controller
                 'articles' => Article::count(),
                 'members'  => BoardMember::count(),
             ],
-            'leaders' => BoardMember::ordered()
-                ->where(fn ($q) => $q->where('is_featured', true)->orWhere('group', 'leadership'))
-                ->get(),
+            // Tahrir kengashi raisi + bosh muharrir (tahririyatning birinchi ikkitasi)
+            'leaders' => BoardMember::ordered()->where('group', 'editorial')->take(2)->get(),
             'latest_journal' => JournalIssue::withCount('articles')->latest()->first(),
         ]);
     }
