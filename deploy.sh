@@ -5,6 +5,9 @@
 
 set -euo pipefail
 
+# Butun skript bitta blokda: git reset faylni yangilasa ham bash eski nusxani oxirigacha bajaradi
+{
+
 cd "$(dirname "$0")"
 
 BRANCH="${BRANCH:-main}"
@@ -70,3 +73,5 @@ echo "==> Sayt qayta yoqilmoqda"
 php artisan up
 
 echo "Deploy muvaffaqiyatli yakunlandi: $(git log -1 --format='%h %s')"
+exit 0
+}
