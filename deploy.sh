@@ -20,11 +20,35 @@ on_error() {
 trap on_error ERR
 
 echo "==> Kod yangilanmoqda ($BRANCH)"
+OLD_HEAD="$(git rev-parse HEAD)"
 git fetch origin "$BRANCH"
 git reset --hard "origin/$BRANCH"
 
 echo "==> Composer paketlari"
-composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+# Composer'ni topish: COMPOSER_BIN env, PATH, yoki composer.phar
+COMPOSER_CMD=""
+if [ -n "${COMPOSER_BIN:-}" ]; then
+    COMPOSER_CMD="$COMPOSER_BIN"
+elif command -v composer >/dev/null 2>&1; then
+    COMPOSER_CMD="composer"
+else
+    for phar in ./composer.phar "$HOME/composer.phar" /usr/local/bin/composer.phar /opt/cpanel/composer/bin/composer; do
+        if [ -f "$phar" ]; then
+            COMPOSER_CMD="php $phar"
+            break
+        fi
+    done
+fi
+
+if [ -n "$COMPOSER_CMD" ]; then
+    $COMPOSER_CMD install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+elif git diff --quiet "$OLD_HEAD" HEAD -- composer.lock; then
+    echo "   composer topilmadi, lekin composer.lock o'zgarmagan, o'tkazib yuborildi"
+else
+    echo "!! composer.lock o'zgargan, lekin composer topilmadi."
+    echo "   O'rnating yoki yo'lini bering: COMPOSER_BIN=/yo'l/composer bash deploy.sh"
+    false
+fi
 
 echo "==> Eski cache'lar tozalanmoqda"
 php artisan optimize:clear
