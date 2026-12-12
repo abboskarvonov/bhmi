@@ -16,6 +16,7 @@ class SiteSettingController extends Controller
     private const API_KEYS = [
         'openai' => Setting::OPENAI_API_KEY,
         'anthropic' => Setting::ANTHROPIC_API_KEY,
+        'telegram' => Setting::TELEGRAM_BOT_TOKEN,
     ];
 
     /** Kalitni toʻliq koʻrsatmaslik uchun: faqat oxirgi 4 belgi */
@@ -75,10 +76,12 @@ class SiteSettingController extends Controller
         $data = $request->validate([
             'openai' => ['nullable', 'string', 'max:500', 'regex:/^sk-\S+$/'],
             'anthropic' => ['nullable', 'string', 'max:500', 'regex:/^sk-ant-\S+$/'],
+            'telegram' => ['nullable', 'string', 'max:100', 'regex:/^\d+:[A-Za-z0-9_-]{30,}$/'],
         ], [
             'openai.regex' => 'OpenAI kaliti "sk-" bilan boshlanishi kerak.',
             'anthropic.regex' => 'Claude kaliti "sk-ant-" bilan boshlanishi kerak.',
-        ], ['openai' => 'ChatGPT API kaliti', 'anthropic' => 'Claude API kaliti']);
+            'telegram.regex' => 'Telegram bot tokeni "123456789:ABC..." koʻrinishida boʻlishi kerak.',
+        ], ['openai' => 'ChatGPT API kaliti', 'anthropic' => 'Claude API kaliti', 'telegram' => 'Telegram bot tokeni']);
 
         // Boʻsh qoldirilgan maydon — joriy kalit oʻzgarmaydi
         foreach (self::API_KEYS as $field => $key) {

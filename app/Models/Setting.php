@@ -13,6 +13,7 @@ class Setting extends Model
     public const HERO_IMAGE = 'hero_image';
     public const OPENAI_API_KEY = 'openai_api_key';
     public const ANTHROPIC_API_KEY = 'anthropic_api_key';
+    public const TELEGRAM_BOT_TOKEN = 'telegram_bot_token';
 
     private const CACHE_KEY = 'settings.all';
 

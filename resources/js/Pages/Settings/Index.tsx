@@ -24,7 +24,7 @@ interface Props {
     api_keys: Record<Provider, string | null>;
 }
 
-type Provider = "openai" | "anthropic";
+type Provider = "openai" | "anthropic" | "telegram";
 
 const ACCEPT = "image/jpeg,image/png,image/webp";
 const MAX_MB = 4;
@@ -206,17 +206,28 @@ const PROVIDERS: { id: Provider; label: string; placeholder: string; hint: strin
         placeholder: "sk-ant-...",
         hint: "console.anthropic.com → API keys",
     },
+    {
+        id: "telegram",
+        label: "Telegram bot tokeni",
+        placeholder: "123456789:ABC...",
+        hint: "Telegram'da @BotFather → /newbot yoki /token",
+    },
 ];
 
 function ApiKeysCard({ api_keys }: Pick<Props, "api_keys">) {
-    const [visible, setVisible] = useState<Record<Provider, boolean>>({ openai: false, anthropic: false });
+    const [visible, setVisible] = useState<Record<Provider, boolean>>({
+        openai: false,
+        anthropic: false,
+        telegram: false,
+    });
     const [removing, setRemoving] = useState<Provider | null>(null);
     const { data, setData, put, processing, errors, reset, clearErrors } = useForm<Record<Provider, string>>({
         openai: "",
         anthropic: "",
+        telegram: "",
     });
 
-    const dirty = data.openai.trim() !== "" || data.anthropic.trim() !== "";
+    const dirty = Object.values(data).some((v) => v.trim() !== "");
 
     const save = () => {
         put(route("settings.apiKeys.update"), {
@@ -236,7 +247,7 @@ function ApiKeysCard({ api_keys }: Pick<Props, "api_keys">) {
     return (
         <section className="overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm">
             <div className="border-b border-gray-100 p-4 sm:p-5">
-                <h2 className="font-semibold text-gray-900">Sunʼiy intellekt API kalitlari</h2>
+                <h2 className="font-semibold text-gray-900">API kalitlari</h2>
                 <p className="mt-0.5 text-sm text-gray-500">
                     Kalitlar bazada shifrlangan holda saqlanadi va bu yerda toʻliq koʻrsatilmaydi.
                     Oʻzgartirish uchun yangi kalitni kiriting; boʻsh qoldirilgan maydon oʻzgarmaydi.

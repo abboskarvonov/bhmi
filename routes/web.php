@@ -72,7 +72,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
         Route::delete('settings/hero-image', [SiteSettingController::class, 'destroyHeroImage'])->name('settings.hero.destroy');
         Route::put('settings/api-keys', [SiteSettingController::class, 'updateApiKeys'])->name('settings.apiKeys.update');
         Route::delete('settings/api-keys/{provider}', [SiteSettingController::class, 'destroyApiKey'])
-            ->whereIn('provider', ['openai', 'anthropic'])->name('settings.apiKeys.destroy');
+            ->whereIn('provider', ['openai', 'anthropic', 'telegram'])->name('settings.apiKeys.destroy');
 
         Route::get('translations', [UiTranslationController::class, 'index'])->name('translations.index');
         Route::put('translations', [UiTranslationController::class, 'update'])->name('translations.update');
