@@ -3,12 +3,16 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Crypt;
 
 /** Sayt sozlamalari (kalit → qiymat), admin panel "Sayt sozlamalari" sahifasidan boshqariladi */
 class Setting extends Model
 {
     public const HERO_IMAGE = 'hero_image';
+    public const OPENAI_API_KEY = 'openai_api_key';
+    public const ANTHROPIC_API_KEY = 'anthropic_api_key';
 
     private const CACHE_KEY = 'settings.all';
 
@@ -30,5 +34,26 @@ class Setting extends Model
         }
 
         Cache::forget(self::CACHE_KEY);
+    }
+
+    /** Maxfiy qiymatni (API kalit) shifrlangan holda saqlash */
+    public static function setSecret(string $key, ?string $value): void
+    {
+        static::set($key, $value === null ? null : Crypt::encryptString($value));
+    }
+
+    /** Shifrlangan qiymatni ochib olish (APP_KEY oʻzgargan boʻlsa — null) */
+    public static function getSecret(string $key): ?string
+    {
+        $value = static::get($key);
+        if ($value === null) {
+            return null;
+        }
+
+        try {
+            return Crypt::decryptString($value);
+        } catch (DecryptException) {
+            return null;
+        }
     }
 }

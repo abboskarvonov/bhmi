@@ -24,3 +24,6 @@ yarn-error.log
 # Production baza dump'lari (shaxsiy ma'lumotlar)
 *.sql
 *.sql.gz
+
+# Claude Code lokal sozlamalari
+/.claude/

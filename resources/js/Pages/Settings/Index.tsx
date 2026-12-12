@@ -1,16 +1,30 @@
 import { FormHeader } from "@/Components/Custom/Form";
 import { Button } from "@/Components/ui/button";
+import { Input } from "@/Components/ui/input";
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
 import { cn } from "@/lib/utils";
 import { Head, router, useForm } from "@inertiajs/react";
 import { DragEvent, useEffect, useRef, useState } from "react";
-import { FiAlertCircle, FiRotateCcw, FiSave, FiUploadCloud, FiX } from "react-icons/fi";
+import {
+    FiAlertCircle,
+    FiEye,
+    FiEyeOff,
+    FiKey,
+    FiRotateCcw,
+    FiSave,
+    FiTrash2,
+    FiUploadCloud,
+    FiX,
+} from "react-icons/fi";
 
 interface Props {
     hero_image: string;
     hero_is_custom: boolean;
     default_hero_image: string;
+    api_keys: Record<Provider, string | null>;
 }
+
+type Provider = "openai" | "anthropic";
 
 const ACCEPT = "image/jpeg,image/png,image/webp";
 const MAX_MB = 4;
@@ -179,6 +193,148 @@ function HeroImageCard({ hero_image, hero_is_custom }: Props) {
     );
 }
 
+const PROVIDERS: { id: Provider; label: string; placeholder: string; hint: string }[] = [
+    {
+        id: "openai",
+        label: "ChatGPT (OpenAI) API kaliti",
+        placeholder: "sk-...",
+        hint: "platform.openai.com → API keys",
+    },
+    {
+        id: "anthropic",
+        label: "Claude (Anthropic) API kaliti",
+        placeholder: "sk-ant-...",
+        hint: "console.anthropic.com → API keys",
+    },
+];
+
+function ApiKeysCard({ api_keys }: Pick<Props, "api_keys">) {
+    const [visible, setVisible] = useState<Record<Provider, boolean>>({ openai: false, anthropic: false });
+    const [removing, setRemoving] = useState<Provider | null>(null);
+    const { data, setData, put, processing, errors, reset, clearErrors } = useForm<Record<Provider, string>>({
+        openai: "",
+        anthropic: "",
+    });
+
+    const dirty = data.openai.trim() !== "" || data.anthropic.trim() !== "";
+
+    const save = () => {
+        put(route("settings.apiKeys.update"), {
+            preserveScroll: true,
+            onSuccess: () => reset(),
+        });
+    };
+
+    const remove = (provider: Provider) => {
+        setRemoving(provider);
+        router.delete(route("settings.apiKeys.destroy", provider), {
+            preserveScroll: true,
+            onFinish: () => setRemoving(null),
+        });
+    };
+
+    return (
+        <section className="overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm">
+            <div className="border-b border-gray-100 p-4 sm:p-5">
+                <h2 className="font-semibold text-gray-900">Sunʼiy intellekt API kalitlari</h2>
+                <p className="mt-0.5 text-sm text-gray-500">
+                    Kalitlar bazada shifrlangan holda saqlanadi va bu yerda toʻliq koʻrsatilmaydi.
+                    Oʻzgartirish uchun yangi kalitni kiriting; boʻsh qoldirilgan maydon oʻzgarmaydi.
+                </p>
+            </div>
+
+            <form
+                className="space-y-5 p-4 sm:p-5"
+                onSubmit={(e) => {
+                    e.preventDefault();
+                    save();
+                }}
+            >
+                {PROVIDERS.map(({ id, label, placeholder, hint }) => {
+                    const current = api_keys[id];
+                    return (
+                        <div key={id} className="space-y-1.5">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <label htmlFor={`api-${id}`} className="text-sm font-medium text-gray-900">
+                                    {label}
+                                </label>
+                                {current ? (
+                                    <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+                                        <FiKey className="h-3 w-3" aria-hidden="true" />
+                                        Saqlangan: <span className="font-mono">{current}</span>
+                                    </span>
+                                ) : (
+                                    <span className="rounded-md bg-gray-100 px-2 py-0.5 text-xs text-gray-500">
+                                        Kiritilmagan
+                                    </span>
+                                )}
+                            </div>
+                            <div className="flex gap-2">
+                                <div className="relative flex-1">
+                                    <Input
+                                        id={`api-${id}`}
+                                        type={visible[id] ? "text" : "password"}
+                                        autoComplete="off"
+                                        spellCheck={false}
+                                        placeholder={current ? "Yangi kalit bilan almashtirish" : placeholder}
+                                        value={data[id]}
+                                        onChange={(e) => {
+                                            clearErrors(id);
+                                            setData(id, e.target.value);
+                                        }}
+                                        className="pr-10 font-mono"
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={() => setVisible((v) => ({ ...v, [id]: !v[id] }))}
+                                        className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-gray-400 hover:text-gray-600"
+                                        aria-label={visible[id] ? "Yashirish" : "Koʻrsatish"}
+                                    >
+                                        {visible[id] ? <FiEyeOff className="h-4 w-4" /> : <FiEye className="h-4 w-4" />}
+                                    </button>
+                                </div>
+                                {current && (
+                                    <Button
+                                        type="button"
+                                        variant="outline"
+                                        onClick={() => remove(id)}
+                                        disabled={removing === id}
+                                        aria-label={`${label}ni oʻchirish`}
+                                    >
+                                        <FiTrash2 className="h-4 w-4" />
+                                        <span className="hidden sm:inline">Oʻchirish</span>
+                                    </Button>
+                                )}
+                            </div>
+                            {errors[id] ? (
+                                <p className="flex items-center gap-1.5 text-sm text-red-600">
+                                    <FiAlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                                    {errors[id]}
+                                </p>
+                            ) : (
+                                <p className="text-xs text-gray-500">{hint}</p>
+                            )}
+                        </div>
+                    );
+                })}
+
+                <div className="flex justify-end gap-2">
+                    {dirty && (
+                        <Button type="button" variant="ghost" onClick={() => reset()} disabled={processing}>
+                            <FiX className="h-4 w-4" />
+                            Bekor qilish
+                        </Button>
+                    )}
+                    <Button type="submit" disabled={!dirty || processing}>
+                        <FiSave className="h-4 w-4" />
+                        {processing ? "Saqlanmoqda..." : "Saqlash"}
+                    </Button>
+                </div>
+            </form>
+        </section>
+    );
+}
+
 export default function Index(props: Props) {
     return (
         <AuthenticatedLayout header={<h2>Sayt sozlamalari</h2>}>
@@ -187,10 +343,11 @@ export default function Index(props: Props) {
             <div className="space-y-6">
                 <FormHeader
                     title="Sayt sozlamalari"
-                    description="Bosh sahifa koʻrinishini boshqarish."
+                    description="Bosh sahifa koʻrinishi va API kalitlarini boshqarish."
                     backHref={route("dashboard")}
                 />
                 <HeroImageCard {...props} />
+                <ApiKeysCard api_keys={props.api_keys} />
             </div>
         </AuthenticatedLayout>
     );
